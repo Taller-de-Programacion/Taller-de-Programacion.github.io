@@ -127,6 +127,19 @@ Al igual que en el caso de los TPs Individual, los alumnos deberan
 mostrar autoría y conocimiento del propio código entregado. El alumno
 que no lo demuestre pierde la cursada.
 
+### Nota de Cursada
+
+Es el promedio ponderado de las notas de los tps individuales y del tp
+final.
+
+La formula es `round[ ((TP 1 + TP 2) / 2) * 0.4 + (TP Grupal * 0.6) ]`
+(donde `round` es la funcion de redondeo)
+
+Importante: la nota de cursada depende del TP Grupal. En ciertos casos
+especiales hay alumnos que debido a su performance en el TP Grupal
+requieren un cambio especifico en la nota final (tanto para arriba
+como para abajo).
+
 ### Exámen final
 
 Cada vez que se concurra a rendir final, se debe presentar la libreta
