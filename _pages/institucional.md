@@ -85,7 +85,7 @@ algun documento que avale dicha simultaneidad/equivalencia/excepción.
 Para promocionar la materia y no rendir el examen final el alumno debe
 tener:
 
- - Promedio de las entregas individuales **mayor o igual a 7** (redondeo)
+ - Promedio de las entregas individuales **mayor o igual a 7** (truncamiento)
  - Trabajo grupal con nota **mayor o igual a 7**.
 
 Para asentar la nota de promoción el alumno deberá **anotarse**
