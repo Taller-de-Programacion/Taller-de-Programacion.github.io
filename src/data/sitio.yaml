@@ -27,7 +27,6 @@ menu:
     paginas:
       - { nombre: Lo esencial, url: /institucional }
       - { nombre: Inscripción, url: /inscripcion }
-      - { nombre: Régimen de cursada, url: /regimen-de-cursada }
       - { nombre: Examen final, url: /final }
       - { nombre: Docentes, url: /docentes }
       - { nombre: Noticias, url: /noticias }
