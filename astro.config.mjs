@@ -1,0 +1,17 @@
+import { defineConfig } from 'astro/config';
+import mdx from '@astrojs/mdx';
+
+export default defineConfig({
+  site: 'https://taller-de-programacion.github.io',
+  // Genera clases.html en vez de clases/index.html: conserva las URLs de siempre.
+  build: { format: 'file' },
+  trailingSlash: 'never',
+  redirects: {
+    '/bienvenido': '/',
+    '/news/2013/04/07/Servidor-de-entregas/html': '/news/2013/04/07/Servidor-de-entregas.html',
+  },
+  integrations: [mdx()],
+  markdown: {
+    shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' }, defaultColor: 'light-dark()' },
+  },
+});
