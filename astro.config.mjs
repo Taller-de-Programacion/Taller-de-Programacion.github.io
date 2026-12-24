@@ -6,6 +6,8 @@ export default defineConfig({
   // Genera clases.html en vez de clases/index.html: conserva las URLs de siempre.
   build: { format: 'file' },
   trailingSlash: 'never',
+  // Habilita la precarga de páginas que usa src/layouts/Base.astro.
+  prefetch: true,
   redirects: {
     '/bienvenido': '/',
     '/regimen-de-cursada': '/institucional#régimen-de-cursada',
