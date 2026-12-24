@@ -1,0 +1,89 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import { descripcionSitio, sitio } from '../lib/datos';
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+  /** url de la sección del menú, para páginas que no figuran en él (guías, notas). */
+  seccion?: string;
+}
+const { titulo, seccion, descripcion = descripcionSitio } = Astro.props;
+const ruta = Astro.url.pathname.replace(/\.html$/, '');
+const actual = sitio.menu.find((m) => m.url === seccion || m.url === ruta || m.paginas.some((p) => p.url === ruta));
+const completo = titulo ? `${titulo} | ${sitio.titulo}` : `${sitio.titulo} | ${sitio.catedra}`;
+---
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{completo}</title>
+    <meta name="description" content={descripcion} />
+    <meta property="og:title" content={completo} />
+    <meta property="og:description" content={descripcion} />
+    <link rel="alternate" type="application/rss+xml" title={sitio.titulo} href="/feed.xml" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script is:inline>
+      try { const t = localStorage.getItem('tema'); if (t) document.documentElement.dataset.tema = t; } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Ir al contenido</a>
+    <header class="barra">
+      <div class="ancho">
+        <a class="marca" href="/">{sitio.titulo}</a>
+        <nav aria-label="Principal">
+          {sitio.menu.map((m) => <a href={m.url} aria-current={m === actual ? 'true' : undefined}>{m.nombre}</a>)}
+        </nav>
+        <div class="control-tema" role="radiogroup" aria-label="Tema">
+          <label title="Claro">
+            <input type="radio" name="tema" value="claro" aria-label="Claro" autocomplete="off" />
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></svg>
+          </label>
+          <label title="Oscuro">
+            <input type="radio" name="tema" value="oscuro" aria-label="Oscuro" autocomplete="off" />
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A9 9 0 0 1 9.4 3.5a.6.6 0 0 0-.8-.7 10 10 0 1 0 12.6 12.6.6.6 0 0 0-.7-.8z" /></svg>
+          </label>
+          <label title="Según el sistema">
+            <input type="radio" name="tema" value="" aria-label="Según el sistema" autocomplete="off" />
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="1.5" /><path d="M8 21h8M12 17v4" /></svg>
+          </label>
+        </div>
+      </div>
+    </header>
+    {actual && actual.paginas.length > 0 && (
+      <nav class="submenu" aria-label={actual.nombre}>
+        <div class="ancho">
+          {actual.paginas.map((p) => <a href={p.url} aria-current={ruta === p.url ? 'page' : undefined}>{p.nombre}</a>)}
+        </div>
+      </nav>
+    )}
+    <main id="contenido" class="ancho"><slot /></main>
+    <footer class="pie">
+      <div class="ancho">
+        <p>{sitio.titulo}, {sitio.catedra}. {sitio.facultad}.</p>
+        <p><a class="github" href={sitio.github}><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M7.999,0.431c-4.285,0-7.76,3.474-7.76,7.761 c0,3.428,2.223,6.337,5.307,7.363c0.388,0.071,0.53-0.168,0.53-0.374c0-0.184-0.007-0.672-0.01-1.32 c-2.159,0.469-2.614-1.04-2.614-1.04c-0.353-0.896-0.862-1.135-0.862-1.135c-0.705-0.481,0.053-0.472,0.053-0.472 c0.779,0.055,1.189,0.8,1.189,0.8c0.692,1.186,1.816,0.843,2.258,0.645c0.071-0.502,0.271-0.843,0.493-1.037 C4.86,11.425,3.049,10.76,3.049,7.786c0-0.847,0.302-1.54,0.799-2.082C3.768,5.507,3.501,4.718,3.924,3.65 c0,0,0.652-0.209,2.134,0.796C6.677,4.273,7.34,4.187,8,4.184c0.659,0.003,1.323,0.089,1.943,0.261 c1.482-1.004,2.132-0.796,2.132-0.796c0.423,1.068,0.157,1.857,0.077,2.054c0.497,0.542,0.798,1.235,0.798,2.082 c0,2.981-1.814,3.637-3.543,3.829c0.279,0.24,0.527,0.713,0.527,1.437c0,1.037-0.01,1.874-0.01,2.129 c0,0.208,0.14,0.449,0.534,0.373c3.081-1.028,5.302-3.935,5.302-7.362C15.76,3.906,12.285,0.431,7.999,0.431z" /></svg>GitHub</a></p>
+      </div>
+    </footer>
+    <script>
+      // Sin elección guardada vale la preferencia del sistema, que resuelve el CSS.
+      const raiz = document.documentElement;
+      document.querySelectorAll<HTMLInputElement>('.control-tema input').forEach((opcion) => {
+        opcion.checked = opcion.value === (raiz.dataset.tema ?? '');
+        opcion.addEventListener('change', () => {
+          const tema = opcion.value;
+          if (tema) raiz.dataset.tema = tema;
+          else delete raiz.dataset.tema;
+          try {
+            if (tema) localStorage.setItem('tema', tema);
+            else localStorage.removeItem('tema');
+          } catch {}
+        });
+      });
+    </script>
+  </body>
+</html>
