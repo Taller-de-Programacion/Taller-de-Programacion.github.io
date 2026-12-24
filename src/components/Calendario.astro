@@ -22,7 +22,6 @@ const calendarios = [
   <div class="controles" hidden>
     <input type="search" placeholder="Buscar tema, material o TP" aria-label="Buscar en el programa" />
     <label><input type="checkbox" /> Solo entregas</label>
-    <button type="button" data-accion="abrir">Abrir todas</button>
     <button type="button" data-accion="imprimir">Imprimir o PDF</button>
   </div>
   <details class="exportar">
@@ -47,7 +46,7 @@ const calendarios = [
       const Titulo = f.material.length ? 'summary' : 'div';
       return (
         <li class="semana" data-hasta={f.feriado ? undefined : (f.hasta ?? f.fecha)}>
-          <Semana>
+          <Semana open={f.material.length > 0 || undefined}>
             <Titulo class="titulo">
               <span class="fecha"><time datetime={f.fecha}>{fechaCorta(f.fecha)}</time>{f.hasta && <> al <time datetime={f.hasta}>{fechaCorta(f.hasta)}</time></>}</span>
               <span class="tema">{f.feriado ? 'Feriado, no hay clase' : f.tema ?? (f.material.length ? 'Clase' : '')}</span>
@@ -83,22 +82,16 @@ const calendarios = [
     const plegables = [...programa.querySelectorAll<HTMLDetailsElement>('.semana > details')];
     const buscador = programa.querySelector<HTMLInputElement>('[type=search]')!;
     const entregas = programa.querySelector<HTMLInputElement>('[type=checkbox]')!;
-    const abrir = programa.querySelector<HTMLButtonElement>('[data-accion=abrir]')!;
     const estado = programa.querySelector<HTMLElement>('.estado')!;
     programa.querySelector<HTMLElement>('.controles')!.hidden = false;
 
-    // La próxima semana se marca y arranca abierta.
+    // La próxima semana se marca.
     const proxima = semanas.find((s) => s.dataset.hasta! >= hoy);
     if (proxima) {
       proxima.classList.add('proxima');
       proxima.querySelector('.fecha')!.insertAdjacentHTML('beforeend', '<small>Próxima</small>');
-      const plegable = proxima.querySelector('details');
-      if (plegable) plegable.open = true;
     }
 
-    const rotular = () => {
-      abrir.textContent = plegables.every((d) => d.open) ? 'Cerrar todas' : 'Abrir todas';
-    };
     let previas: boolean[] | undefined; // qué estaba abierto antes de buscar
     const filtrar = () => {
       const palabras = normal(buscador.value).split(/\s+/).filter(Boolean);
@@ -126,12 +119,6 @@ const calendarios = [
     };
     buscador.addEventListener('input', filtrar);
     entregas.addEventListener('change', filtrar);
-    abrir.addEventListener('click', () => {
-      const abiertas = plegables.every((d) => d.open);
-      plegables.forEach((d) => { d.open = !abiertas; });
-    });
-    plegables.forEach((d) => d.addEventListener('toggle', rotular));
-    rotular();
 
     // Al imprimir se abre todo y después vuelve a como estaba.
     let antes: boolean[] = [];
