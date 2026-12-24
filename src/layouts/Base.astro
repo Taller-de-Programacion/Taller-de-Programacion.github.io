@@ -86,5 +86,14 @@ const completo = titulo ? `${titulo} | ${sitio.titulo}` : `${sitio.titulo} | ${s
         });
       });
     </script>
+    <script>
+      // Al apuntar a un link interno se precarga la página. Los PDFs y demás archivos, no.
+      import { prefetch } from 'astro:prefetch';
+      const precargar = (e: Event) => {
+        const a = (e.target as Element).closest?.('a');
+        if (a && a.origin === location.origin && a.pathname !== location.pathname && !/\.(?!html$)[a-z\d]{2,4}$/i.test(a.pathname)) prefetch(a.href);
+      };
+      for (const evento of ['mouseover', 'focusin', 'touchstart']) document.addEventListener(evento, precargar, { passive: true });
+    </script>
   </body>
 </html>

@@ -18,6 +18,11 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: 1.5rem; }
+/* Fundido corto al pasar de una página a otra, en los navegadores que lo soportan. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .15s; }
+}
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--fondo); color: var(--tinta); font: 1.0625rem/1.6 var(--sans); }
 main { flex: 1; padding-bottom: 5rem; }
 /* Se mide con 100vw, que incluye la barra de desplazamiento: así el contenido no se
