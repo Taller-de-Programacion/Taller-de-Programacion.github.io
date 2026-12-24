@@ -1,0 +1,205 @@
+---
+// Programa semana a semana, armado desde src/data/cursada.yaml.
+import { calendario, cursada, fechaCorta } from '../lib/datos';
+type Fila = (typeof calendario)[number] & { hasta?: string };
+// Las semanas seguidas, sin clase y con los mismos eventos se muestran como una sola.
+const filas = calendario.reduce<Fila[]>((lista, f) => {
+  const previa = lista.at(-1);
+  const sinClase = (x: Fila) => !x.feriado && !x.tema && !x.material.length;
+  if (previa && sinClase(previa) && sinClase(f) && JSON.stringify(previa.eventos) === JSON.stringify(f.eventos)) previa.hasta = f.fecha;
+  else lista.push({ ...f });
+  return lista;
+}, []);
+const calendarios = [
+  { nombre: 'Clases y entregas', archivo: '/cursada.ics' },
+  { nombre: 'Solo entregas', archivo: '/entregas.ics' },
+].map((c) => {
+  const webcal = `webcal://${Astro.site!.host}${c.archivo}`;
+  return { ...c, webcal, google: `https://calendar.google.com/calendar/render?cid=${encodeURIComponent(webcal)}` };
+});
+---
+<div class="programa">
+  <div class="controles" hidden>
+    <input type="search" placeholder="Buscar tema, material o TP" aria-label="Buscar en el programa" />
+    <label><input type="checkbox" /> Solo entregas</label>
+    <button type="button" data-accion="abrir">Abrir todas</button>
+    <button type="button" data-accion="imprimir">Imprimir o PDF</button>
+  </div>
+  <details class="exportar">
+    <summary>Agregar a mi calendario</summary>
+    <dl>
+      {calendarios.map((c) => (
+        <div>
+          <dt>{c.nombre}</dt>
+          <dd><a href={c.google}>Google Calendar</a></dd>
+          <dd><a href={c.webcal}>Apple, Outlook y otros</a></dd>
+          <dd><a href={c.archivo} download>Descargar</a></dd>
+        </div>
+      ))}
+    </dl>
+    <p>Las clases son de {cursada.horario} hs. Los orales, reuniones y demos no figuran porque se coordinan con cada docente. El archivo descargado no se actualiza si cambia una fecha.</p>
+  </details>
+  <p class="estado" role="status"></p>
+  <div class="titulo columnas" aria-hidden="true"><span>Fecha</span><span>Tema</span><span>Entregas y eventos</span></div>
+  <ol>
+    {filas.map((f) => {
+      const Semana = f.material.length ? 'details' : 'div';
+      const Titulo = f.material.length ? 'summary' : 'div';
+      return (
+        <li class="semana" data-hasta={f.feriado ? undefined : (f.hasta ?? f.fecha)}>
+          <Semana>
+            <Titulo class="titulo">
+              <span class="fecha"><time datetime={f.fecha}>{fechaCorta(f.fecha)}</time>{f.hasta && <> al <time datetime={f.hasta}>{fechaCorta(f.hasta)}</time></>}</span>
+              <span class="tema">{f.feriado ? 'Feriado, no hay clase' : f.tema ?? (f.material.length ? 'Clase' : '')}</span>
+              <span class="eventos">
+                {f.eventos.map((e) => (
+                  <span class:list={[{ entrega: e.tipo === 'entrega' }]}>{e.nombre}{e.tipo === 'a coordinar' && <small>a coordinar</small>}</span>
+                ))}
+              </span>
+            </Titulo>
+            {f.material.length > 0 && (
+              <ul class="material">
+                {f.material.map((m) => (
+                  <li>
+                    {m.url ? <a href={m.url}>{m.nombre}</a> : <span class="pendiente">{m.nombre}</span>}
+                    {m.tipo && <small>{m.tipo}</small>}
+                    {!m.url && <small>próximamente</small>}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Semana>
+        </li>
+      );
+    })}
+  </ol>
+</div>
+
+<script>
+  import { hoy } from '../lib/hoy';
+  const normal = (t: string) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  document.querySelectorAll<HTMLElement>('.programa').forEach((programa) => {
+    const semanas = [...programa.querySelectorAll<HTMLElement>('.semana')];
+    const plegables = [...programa.querySelectorAll<HTMLDetailsElement>('.semana > details')];
+    const buscador = programa.querySelector<HTMLInputElement>('[type=search]')!;
+    const entregas = programa.querySelector<HTMLInputElement>('[type=checkbox]')!;
+    const abrir = programa.querySelector<HTMLButtonElement>('[data-accion=abrir]')!;
+    const estado = programa.querySelector<HTMLElement>('.estado')!;
+    programa.querySelector<HTMLElement>('.controles')!.hidden = false;
+
+    // La próxima semana se marca y arranca abierta.
+    const proxima = semanas.find((s) => s.dataset.hasta! >= hoy);
+    if (proxima) {
+      proxima.classList.add('proxima');
+      proxima.querySelector('.fecha')!.insertAdjacentHTML('beforeend', '<small>Próxima</small>');
+      const plegable = proxima.querySelector('details');
+      if (plegable) plegable.open = true;
+    }
+
+    const rotular = () => {
+      abrir.textContent = plegables.every((d) => d.open) ? 'Cerrar todas' : 'Abrir todas';
+    };
+    let previas: boolean[] | undefined; // qué estaba abierto antes de buscar
+    const filtrar = () => {
+      const palabras = normal(buscador.value).split(/\s+/).filter(Boolean);
+      const coincide = (t: string) => palabras.every((p) => normal(t).includes(p));
+      if (palabras.length) previas ??= plegables.map((d) => d.open);
+      programa.classList.toggle('solo-entregas', entregas.checked);
+      let visibles = 0;
+      semanas.forEach((s) => {
+        // Las palabras tienen que estar juntas en un mismo dato: "TP 2" no encuentra un TP 1 del 22/9.
+        const partes = [...s.querySelectorAll<HTMLElement>('.fecha, .tema, .eventos > span, .material li')];
+        s.hidden = !partes.some((p) => coincide(p.textContent!)) || (entregas.checked && !s.querySelector('.entrega'));
+        if (!s.hidden) visibles++;
+        const items = [...s.querySelectorAll<HTMLElement>('.material li')];
+        items.forEach((i) => i.classList.toggle('hallado', palabras.length > 0 && coincide(i.textContent!)));
+        const plegable = s.querySelector('details');
+        if (plegable && palabras.length) plegable.open = items.some((i) => i.classList.contains('hallado'));
+      });
+      if (!palabras.length && previas) {
+        plegables.forEach((d, i) => { d.open = previas![i]; });
+        previas = undefined;
+      }
+      estado.textContent = !palabras.length && !entregas.checked ? ''
+        : visibles === 0 ? 'No hay semanas que coincidan.'
+        : visibles === 1 ? '1 semana' : `${visibles} semanas`;
+    };
+    buscador.addEventListener('input', filtrar);
+    entregas.addEventListener('change', filtrar);
+    abrir.addEventListener('click', () => {
+      const abiertas = plegables.every((d) => d.open);
+      plegables.forEach((d) => { d.open = !abiertas; });
+    });
+    plegables.forEach((d) => d.addEventListener('toggle', rotular));
+    rotular();
+
+    // Al imprimir se abre todo y después vuelve a como estaba.
+    let antes: boolean[] = [];
+    addEventListener('beforeprint', () => {
+      antes = plegables.map((d) => d.open);
+      plegables.forEach((d) => { d.open = true; });
+    });
+    addEventListener('afterprint', () => plegables.forEach((d, i) => { d.open = antes[i]; }));
+    programa.querySelector('[data-accion=imprimir]')!.addEventListener('click', () => print());
+  });
+</script>
+
+<style>
+  ol, ul { list-style: none; margin: 0; padding: 0; }
+  li { margin: 0; }
+  small { margin-left: .5rem; white-space: nowrap; font-size: .82rem; font-weight: 400; color: var(--tinta-2); }
+  .controles { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: 1rem; }
+  .controles[hidden] { display: none; }
+  .controles :is([type='search'], button) { font: inherit; font-size: .95rem; color: var(--tinta); background: none; border: 1px solid var(--tinta-2); border-radius: 4px; padding: .35rem .7rem; }
+  .controles [type='search'] { flex: 1 1 16rem; min-width: 0; }
+  .controles ::placeholder { color: var(--tinta-2); opacity: 1; }
+  .controles button { cursor: pointer; }
+  .controles button:hover { border-color: var(--enlace); color: var(--enlace); }
+  .controles label { display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; }
+  .controles [type='checkbox'] { width: 1.05rem; height: 1.05rem; accent-color: var(--enlace); }
+  .exportar { margin: .8rem 0 0; }
+  .exportar summary { width: fit-content; color: var(--enlace); cursor: pointer; }
+  .exportar p { margin: .5rem 0; max-width: 68ch; }
+  .exportar dl { margin: .6rem 0; }
+  .exportar dl div { display: flex; flex-wrap: wrap; gap: .1rem 1.25rem; padding-block: .3rem; }
+  .exportar dt { flex: 0 0 10rem; font-weight: 650; }
+  .exportar dd { margin: 0; }
+  .estado { margin: .6rem 0; min-height: 1.6em; color: var(--tinta-2); }
+  .semana { border-top: 1px solid var(--linea); }
+  .semana:last-child { border-bottom: 1px solid var(--linea); }
+  .titulo { position: relative; display: grid; grid-template-columns: 7rem minmax(0, 1fr) minmax(0, 1.15fr); gap: .15rem 1.5rem; padding: .7rem 2rem .7rem .5rem; list-style: none; }
+  .columnas { padding-block: 0 .4rem; font-size: .9rem; font-weight: 650; color: var(--tinta-2); }
+  summary.titulo { cursor: pointer; }
+  summary.titulo::-webkit-details-marker { display: none; }
+  summary.titulo::after { content: ''; position: absolute; right: .6rem; top: 1.25rem; width: .5rem; height: .5rem; border: solid var(--tinta-2); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  details[open] > summary.titulo::after { transform: rotate(225deg); }
+  summary.titulo:hover .tema { color: var(--enlace); }
+  .fecha { font: 600 1rem/1.7 var(--mono); }
+  .fecha :global(small) { display: block; margin: 0; font: 600 .8rem var(--sans); color: var(--tinta); }
+  .tema { font-weight: 650; }
+  .eventos > span { display: block; color: var(--tinta-2); }
+  .eventos > .entrega { color: var(--tinta); font-weight: 650; }
+  .solo-entregas .eventos > :not(.entrega) { display: none; }
+  .material { padding: 0 .5rem .9rem 9rem; }
+  .material li { padding: .2rem .4rem; margin-left: -.4rem; border-radius: 3px; }
+  .material .hallado { background: var(--resalte); }
+  .pendiente { color: var(--tinta-2); }
+  .proxima { box-shadow: inset 4px 0 var(--hoy-color); background: var(--resalte); }
+  @media (max-width: 48rem) {
+    .titulo { grid-template-columns: minmax(0, 1fr); padding-right: 2.25rem; }
+    .tema:empty, .columnas { display: none; }
+    .material { padding-left: 1rem; }
+    .exportar dt { flex-basis: 100%; }
+  }
+  @media print {
+    .controles, .exportar, .estado, .titulo::after { display: none !important; }
+    .semana { break-inside: avoid; }
+    .titulo { grid-template-columns: 5.5rem minmax(0, 1fr) minmax(0, 1.15fr); padding: .35rem 0; }
+    .eventos { grid-column: 3; }
+    .columnas { display: grid; }
+    .material { padding: 0 0 .4rem 7rem; }
+    .material li { padding-block: 0; }
+    .proxima { box-shadow: none; background: none; }
+    .fecha :global(small) { display: none; }
+  }
+</style>

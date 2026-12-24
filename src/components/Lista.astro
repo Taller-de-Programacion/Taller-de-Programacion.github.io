@@ -1,0 +1,12 @@
+---
+interface Props { items: { titulo: string; url: string; detalle: string }[] }
+---
+<ul class="lista">
+  {Astro.props.items.map((i) => <li><a href={i.url}>{i.titulo}</a><small>{i.detalle}</small></li>)}
+</ul>
+
+<style>
+  .lista { list-style: none; margin: 0; padding: 0; }
+  li { margin: 0; padding-block: .45rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; }
+  small { color: var(--tinta-2); font-size: .9rem; }
+</style>

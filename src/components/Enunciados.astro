@@ -1,0 +1,24 @@
+---
+// Histórico de enunciados. Los datos salen de src/data/enunciados.yaml.
+import Desplegables from './Desplegables.astro';
+import { enunciados, nombreCuatrimestre } from '../lib/datos';
+const anios = [...new Set(enunciados.map((e) => e.cursada.slice(0, 4)))];
+---
+<Desplegables grupos={anios} contenido={(anio) => (
+  <ul class="lista">
+    {enunciados.filter((e) => e.cursada.startsWith(anio)).map((e) => (
+      <li>
+        <span>{nombreCuatrimestre(e.cursada).replace(` ${anio}`, '')}</span>
+        <a href={`/assets/enunciados/${e.pdf.split('/').map(encodeURIComponent).join('/')}`}>{e.juego}</a>
+        <small>TP Final</small>
+      </li>
+    ))}
+  </ul>
+)} />
+
+<style>
+  .lista { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; margin: 0; padding-block: .3rem; }
+  li span { min-width: 10rem; color: var(--tinta-2); }
+  small { color: var(--tinta-2); font-size: .85rem; }
+</style>
