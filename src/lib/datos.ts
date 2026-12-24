@@ -102,7 +102,6 @@ const masNuevoPrimero = (a: { cursada: string }, b: { cursada: string }) => b.cu
 export const proyectos = leer('proyectos.yaml', proyectosYaml, z.array(z.strictObject({
   juego: z.string(),
   cursada: cuatrimestre,
-  descripcion: z.string(),
   // Acepta la dirección completa del video en cualquiera de sus formas.
   video: z.string().transform((v, ctx) => {
     const id = v.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/)?.[1];
