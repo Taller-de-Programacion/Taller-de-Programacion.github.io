@@ -1,5 +1,5 @@
 ---
-titulo: "Fechas de Finales 2º Cuat. 2012 – Reprogramación por Feriados"
+titulo: "Fechas de Finales 2° Cuat. 2012 – Reprogramación por Feriados"
 autor: Pablo Roca
 ---
 

@@ -1,5 +1,5 @@
 ---
-titulo: "Fechas de Final - 1er Cuat 2019"
+titulo: "Fechas de Final - 1° Cuat 2019"
 autor: Martin Di Paola
 ---
 

@@ -53,9 +53,9 @@ const url = z.string().refine((u) => /^https?:\/\//.test(u) || existeRuta(u), {
   error: (i) => `"${i.input}" no es una dirección válida, o no existe esa página o archivo`,
 });
 const cuatrimestre = z.string().regex(/^\d{4}-[12]$/, 'el cuatrimestre va como AAAA-1 o AAAA-2');
-/** 2026-2 -> 2.º cuatrimestre 2026 */
+/** 2026-2 -> 2° cuatrimestre 2026 */
 export const nombreCuatrimestre = (c: string) =>
-  `${c.endsWith('1') ? '1.er' : '2.º'} cuatrimestre ${c.slice(0, 4)}`;
+  `${c.endsWith('1') ? 1 : 2}° cuatrimestre ${c.slice(0, 4)}`;
 const enlace = z.strictObject({ nombre: z.string(), url });
 const fecha = z
   .string()

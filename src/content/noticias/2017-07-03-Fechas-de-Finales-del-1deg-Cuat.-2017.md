@@ -3,7 +3,7 @@ titulo: "Fechas de Finales del 1° Cuat. 2017"
 autor: Pablo Roca
 ---
 
-Se comunica a los alumnos que las fechas correspondientes a los finales del 1º cuatrimestre de 2017 serán los siguientes días:
+Se comunica a los alumnos que las fechas correspondientes a los finales del 1° cuatrimestre de 2017 serán los siguientes días:
 
 -   Jueves 06/07/2017
 -   Jueves 13/07/2017

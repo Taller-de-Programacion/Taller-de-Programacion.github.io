@@ -1,5 +1,5 @@
 ---
-titulo: "Fechas de Finales 1º Cuat. 2011 – Última oportunidad"
+titulo: "Fechas de Finales 1° Cuat. 2011 – Última oportunidad"
 autor: Pablo Roca
 ---
 

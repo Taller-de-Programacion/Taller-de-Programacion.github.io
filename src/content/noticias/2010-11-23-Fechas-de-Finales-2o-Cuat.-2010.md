@@ -1,9 +1,9 @@
 ---
-titulo: "Fechas de Finales 2º Cuat. 2010"
+titulo: "Fechas de Finales 2° Cuat. 2010"
 autor: Pablo Roca
 ---
 
-Se comunica a los alumnos que las fechas correspondientes a los finales del 2º cuatrimestre de 2010 serán:
+Se comunica a los alumnos que las fechas correspondientes a los finales del 2° cuatrimestre de 2010 serán:
 
 * 07/12/2010
 

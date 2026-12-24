@@ -1,9 +1,9 @@
 ---
-titulo: "Fechas de Finales 2º Cuat. 2011"
+titulo: "Fechas de Finales 2° Cuat. 2011"
 autor: Pablo Roca
 ---
 
-Se comunica a los alumnos que las fechas correspondientes a los finales del 2º cuatrimestre de 2011 serán:
+Se comunica a los alumnos que las fechas correspondientes a los finales del 2° cuatrimestre de 2011 serán:
 
 * 06/12/2011
 

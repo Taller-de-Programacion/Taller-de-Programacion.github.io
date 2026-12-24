@@ -1,9 +1,9 @@
 ---
-titulo: "Fechas de Finales 1º Cuat. 2011"
+titulo: "Fechas de Finales 1° Cuat. 2011"
 autor: Pablo Roca
 ---
 
-Se comunica a los alumnos que las fechas correspondientes a los finales del 1º cuatrimestre de 2011 serán:
+Se comunica a los alumnos que las fechas correspondientes a los finales del 1° cuatrimestre de 2011 serán:
 
 * 28/06/2011
 

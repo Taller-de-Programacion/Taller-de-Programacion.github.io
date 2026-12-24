@@ -1,5 +1,5 @@
 ---
-titulo: "Inicio de Clases - 2do Cuat. 2026"
+titulo: "Inicio de Clases - 2° Cuat. 2026"
 autor: Martin Di Paola
 ---
 

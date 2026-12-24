@@ -1,5 +1,5 @@
 ---
-titulo: "Inicio de Clases - 1er Cuat. 2024"
+titulo: "Inicio de Clases - 1° Cuat. 2024"
 autor: Martin Di Paola
 ---
 

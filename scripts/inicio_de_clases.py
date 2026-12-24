@@ -14,7 +14,7 @@ if not (start < end and start.year == end.year):
     sys.exit("El fin tiene que ser posterior al inicio y del mismo año.")
 
 first = start.month < 5
-quarter_num, quarter_str = ("1er", "primer") if first else ("2do", "segundo")
+quarter_num, quarter_str = ("1°", "primer") if first else ("2°", "segundo")
 month = min(3 if first else 8, start.month)
 
 post = Path(__file__).with_name("inicio-de-clases.md").read_text(encoding="utf-8")

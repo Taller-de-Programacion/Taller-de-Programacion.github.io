@@ -1,9 +1,9 @@
 ---
-titulo: "Fechas de Final 2do cuatrimestre 2012"
+titulo: "Fechas de Final 2° cuatrimestre 2012"
 autor: andres
 ---
 
-A continuación se listan las fechas de final correspondientes al 2do cuatrimestre de 2012:
+A continuación se listan las fechas de final correspondientes al 2° cuatrimestre de 2012:
 
 * Martes - 11/12/2012 - 18:00 hs.
 

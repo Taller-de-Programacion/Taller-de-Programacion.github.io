@@ -3,7 +3,7 @@ titulo: "Fechas de Finales del 2° Cuat. 2016"
 autor: Pablo Roca
 ---
 
-Se comunica a los alumnos que las fechas correspondientes a los finales del 2º cuatrimestre de 2016 serán los siguientes días:
+Se comunica a los alumnos que las fechas correspondientes a los finales del 2° cuatrimestre de 2016 serán los siguientes días:
 
 * Jueves 15/12/2016
 
