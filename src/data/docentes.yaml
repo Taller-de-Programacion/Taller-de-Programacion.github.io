@@ -1,0 +1,24 @@
+# Equipo docente, en el orden en que se muestra.
+# Para sumar a alguien alcanza con una línea con su nombre. Si además lleva un
+# contacto, va como en JTP.
+
+- rol: Titular a cargo
+  personas:
+    - nombre: Andrés Veiga
+      contacto: aveiga at fi.uba.ar
+
+- rol: JTP
+  personas:
+    - nombre: Martín Di Paola
+      contacto: martinp.dipaola at gmail.com
+
+- rol: Ayudantes
+  personas:
+    - Leonardo Giampieri
+    - Mateo Capon
+    - Abril Diaz Miguez
+    - Mateo Serrano
+    - Jonathan Dominguez
+    - Mateo Pautaso
+    - Tiago Calderon
+    - Agustin Bermudez

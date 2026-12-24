@@ -1,0 +1,58 @@
+---
+// Cada archivo de src/content/paginas se publica en /nombre-del-archivo.
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Calendario from '../components/Calendario.astro';
+import Cursada from '../components/Cursada.astro';
+import Docentes from '../components/Docentes.astro';
+import Enunciados from '../components/Enunciados.astro';
+import Guias from '../components/Guias.astro';
+import Noticias from '../components/Noticias.astro';
+import Proyectos from '../components/Proyectos.astro';
+import { sitio } from '../lib/datos';
+
+export async function getStaticPaths() {
+  const paginas = await getCollection('paginas');
+  return paginas.map((pagina) => ({ params: { pagina: pagina.id }, props: { pagina } }));
+}
+
+const { pagina } = Astro.props;
+const { Content, headings } = await render(pagina);
+const { titulo, guia } = pagina.data;
+const enlaces = [...pagina.data.enlaces, ...(guia ? sitio.enlaces_guias : [])];
+const guias = guia
+  ? (await getCollection('paginas', (p) => p.data.guia)).sort((a, b) => a.data.titulo.localeCompare(b.data.titulo, 'es'))
+  : [];
+const indice = headings.filter((h) => h.depth === 2);
+const conLateral = indice.length > 1 || guias.length > 0 || enlaces.length > 0;
+// Componentes que se pueden usar en cualquier .mdx sin importarlos.
+const components = { Calendario, Cursada, Docentes, Enunciados, Guias, Noticias, Proyectos };
+---
+<Base titulo={titulo} descripcion={pagina.data.resumen} seccion={guia ? '/trabajos-practicos' : undefined}>
+  <div class:list={{ pagina: conLateral }}>
+    <article class="prosa">
+      <h1>{titulo}</h1>
+      <Content components={components} />
+    </article>
+    {conLateral && <aside>
+      {indice.length > 1 && (
+        <nav aria-labelledby="t-indice">
+          <h2 id="t-indice">En esta página</h2>
+          <ul>{indice.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+        </nav>
+      )}
+      {guias.length > 0 && (
+        <nav aria-labelledby="t-guias">
+          <h2 id="t-guias">Guías</h2>
+          <ul>{guias.map((g) => <li><a href={`/${g.id}`} aria-current={g.id === pagina.id ? 'page' : undefined}>{g.data.titulo}</a></li>)}</ul>
+        </nav>
+      )}
+      {enlaces.length > 0 && (
+        <nav aria-labelledby="t-enlaces">
+          <h2 id="t-enlaces">Enlaces útiles</h2>
+          <ul>{enlaces.map((e) => <li><a href={e.url}>{e.nombre}</a></li>)}</ul>
+        </nav>
+      )}
+    </aside>}
+  </div>
+</Base>

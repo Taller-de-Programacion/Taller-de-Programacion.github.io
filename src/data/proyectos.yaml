@@ -1,0 +1,106 @@
+# Salón de la fama. Para sumar un trabajo, copiá este bloque y completalo:
+#
+# - juego: Duck Game
+#   cursada: 2024-2                 # año y número de cuatrimestre
+#   descripcion: De qué se trata.
+#   video: https://www.youtube.com/watch?v=VmtJ_JqwkxE
+#   equipo:
+#     - Nombre Apellido
+#     - Nombre Apellido
+#   codigo: https://github.com/...  # opcional
+#   licencia: MIT                   # opcional
+#   web: https://...                # opcional, página del proyecto
+#
+# El orden no importa: se muestran del más nuevo al más viejo.
+# Si un texto lleva dos puntos, va entre comillas.
+
+- juego: Duck Game
+  cursada: 2024-2
+  descripcion: Remake de Duck Game, de Adult Swim Games.
+  video: https://www.youtube.com/watch?v=VmtJ_JqwkxE
+  equipo:
+    - Federico Letier
+    - Juan Pablo Bel
+    - Facundo Lescano
+    - Lautaro Pedrozo
+  codigo: https://github.com/Juannbel/duck-game
+  licencia: GPL-3.0
+
+- juego: Jazz Jackrabbit 2
+  cursada: 2024-1
+  descripcion: Remake del Jazz Jackrabbit 2, de Epic Games.
+  video: https://www.youtube.com/watch?v=DaEdsMeefTc
+  equipo:
+    - Ian von der Heyde
+    - Ignacio Agustín Sugai
+    - Juan Martín de la Cruz
+    - Juan Patricio Amboage
+  web: https://juandelahd.github.io/JJ2-Website/
+
+- juego: Jazz Jackrabbit 2
+  cursada: 2024-1
+  descripcion: Remake del Jazz Jackrabbit 2, de Epic Games.
+  video: https://www.youtube.com/watch?v=eLKjT5RcCHQ
+  equipo:
+    - Victoria Avalos
+    - José Ignacio Castro Martinez
+    - Walter Gabriel Diem
+  codigo: https://github.com/Jignacio14/JazzJackRabbit
+
+- juego: Worms
+  cursada: 2023-2
+  descripcion: "Un clásico: ¡el Worms!"
+  video: https://www.youtube.com/watch?v=cXs05yU9hYE
+  equipo:
+    - Alan Valdevenito
+    - Mateo Julián Rico
+    - Federico Solari Vazquez
+  codigo: https://github.com/AlanValdevenito/Worms
+  licencia: MIT
+
+- juego: Wolfenstein 3D
+  cursada: 2020-2
+  descripcion: Remake del mítico Wolfenstein 3D, de ID Software.
+  video: https://www.youtube.com/watch?v=qZ-HH_SZ9NI
+  equipo:
+    - Andres Carretero
+    - Ramiro Montiel
+    - Gaston Parente
+    - Maria Cecilia Roldan
+  codigo: https://github.com/ramaMont/taller-tp-grupal
+  licencia: GPL
+  web: https://ramamont.github.io/taller-tp-grupal/
+
+- juego: Argentum Online
+  cursada: 2020-1
+  descripcion: Remake de un clásico argentino, el Argentum Online de Morgolock.
+  video: https://www.youtube.com/watch?v=okrdMPxOTbg
+  equipo:
+    - Mauro Parafati
+    - Santiago Klein
+    - Yuhong Huang
+  codigo: https://github.com/mauro7x/argentum
+  licencia: MIT
+  web: https://mauro7x.github.io/argentum/
+
+- juego: Portal 2D
+  cursada: 2019-1
+  descripcion: Una implementación alternativa en 2D del juego Portal, de Valve.
+  video: https://www.youtube.com/watch?v=zYuNiUTCyk0
+  equipo:
+    - Joaquin Blanco
+    - Victor Bravo
+    - Lucas Rack
+  codigo: https://github.com/mechanix97/Portal-Taller-de-Programacion-9508-FIUBA/
+  licencia: Apache 2.0
+
+- juego: Tower Defense
+  cursada: 2017-2
+  descripcion: Un tower defense isométrico con los sprites del Diablo 2, de Blizzard.
+  video: https://www.youtube.com/watch?v=RLAoDbgdZdY
+  equipo:
+    - Martín Queija
+    - Damián Cassinotti
+    - Juan Pablo Rombolá
+  codigo: https://github.com/JuampiRombola/TowerDefense
+  licencia: sin licencia

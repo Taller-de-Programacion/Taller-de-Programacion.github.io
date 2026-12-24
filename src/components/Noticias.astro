@@ -1,0 +1,19 @@
+---
+// Con limite muestra las últimas; sin limite, todas por año.
+import Desplegables from './Desplegables.astro';
+import Lista from './Lista.astro';
+import { fechaLarga } from '../lib/datos';
+import { fechaDe, publicaciones, urlDe } from '../lib/publicaciones';
+interface Props { limite?: number }
+const { limite } = Astro.props;
+const noticias = (await publicaciones('noticias')).map((p) => {
+  const anio = p.id.slice(0, 4);
+  const dia = fechaLarga(fechaDe(p.id));
+  const detalle = [limite ? `${dia} de ${anio}` : dia, p.data.etiquetas.join(', ')].filter(Boolean).join(' · ');
+  return { titulo: p.data.titulo, url: urlDe(p), anio, detalle };
+});
+const anios = [...new Set(noticias.map((n) => n.anio))];
+---
+{limite
+  ? <Lista items={noticias.slice(0, limite)} />
+  : <Desplegables grupos={anios} contenido={(anio) => <Lista items={noticias.filter((n) => n.anio === anio)} />} />}

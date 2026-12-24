@@ -1,0 +1,69 @@
+---
+// Fechas de los TPs del cuatrimestre, según los eventos del programa (src/data/cursada.yaml).
+import { calendario, cronograma, cursada, fechaLarga, nombreCuatrimestre } from '../lib/datos';
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const breve = (f: string) => `${Number(f.slice(8))} ${MESES[Number(f.slice(5, 7)) - 1]}`;
+const dia = (semana: number) => calendario[semana].fecha;
+---
+<section class="cursada">
+  <div>
+    <h2>{nombreCuatrimestre(cursada.cuatrimestre)}</h2>
+    <p>Del {fechaLarga(dia(0))} al {fechaLarga(calendario.at(-1)!.fecha)}</p>
+    <a href="/clases">Ver el programa completo</a>
+  </div>
+  <table>
+    <thead><tr><th scope="col">Trabajo práctico</th><th scope="col">Empieza</th><th scope="col">Entrega</th><th scope="col">Reentrega</th></tr></thead>
+    <tbody>
+      {cronograma.map((t) => {
+        const entrega = t.etapas.find((e) => !e.reentrega);
+        const reentrega = t.etapas.find((e) => e.reentrega);
+        const etapas = t.etapas.map((e) => ({ desde: dia(e.desde), hasta: dia(e.hasta), reentrega: e.reentrega }));
+        return (
+          <tr data-etapas={JSON.stringify(etapas)}>
+            <th scope="row">{t.nombre}{t.detalle && <span> {t.detalle}</span>}</th>
+            <td>{entrega && <time datetime={dia(entrega.desde)}>{breve(dia(entrega.desde))}</time>}</td>
+            <td class="entrega">{entrega && <time datetime={dia(entrega.hasta)}>{breve(dia(entrega.hasta))}</time>}</td>
+            <td class="reentrega">{reentrega && <time datetime={dia(reentrega.hasta)}>{breve(dia(reentrega.hasta))}</time>}</td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</section>
+
+<script>
+  import { hoy } from '../lib/hoy';
+  document.querySelectorAll<HTMLElement>('.cursada tr[data-etapas]').forEach((fila) => {
+    const etapas: { desde: string; hasta: string; reentrega: boolean }[] = JSON.parse(fila.dataset.etapas!);
+    const actual = etapas.find((e) => e.desde <= hoy && hoy <= e.hasta);
+    if (actual) fila.classList.add('actual', actual.reentrega ? 'en-reentrega' : 'en-entrega');
+  });
+</script>
+
+<style>
+  .cursada { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 1.5rem 3rem; }
+  h2, p { margin: 0 0 .4rem; }
+  p { color: var(--tinta-2); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: .65rem .75rem; text-align: left; border-bottom: 1px solid var(--linea); }
+  thead th { padding-top: .3rem; font-size: .95rem; font-weight: 600; }
+  th span { font-weight: 400; }
+  td { white-space: nowrap; }
+  .entrega { font-weight: 700; }
+  .actual { background: var(--resalte); }
+  .actual th { box-shadow: inset 4px 0 var(--hoy-color); }
+  .en-reentrega .entrega { font-weight: 400; }
+  .en-reentrega .reentrega { font-weight: 700; }
+  @media (max-width: 60rem) { .cursada { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 34rem) {
+    th, td { padding-inline: .3rem; }
+    thead th { font-size: .85rem; }
+    tbody th { padding-left: .6rem; }
+    th span { display: block; }
+  }
+  @media (max-width: 23.4rem) {
+    table { font-size: .9rem; }
+    th, td { padding-inline: .2rem; }
+    thead th { font-size: .75rem; }
+  }
+</style>

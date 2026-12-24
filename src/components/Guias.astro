@@ -1,0 +1,14 @@
+---
+// Páginas marcadas con guia: true.
+import { getCollection } from 'astro:content';
+const guias = (await getCollection('paginas', (p) => p.data.guia)).sort((a, b) => a.data.titulo.localeCompare(b.data.titulo, 'es'));
+---
+<ul class="guias">
+  {guias.map((g) => <li><a href={`/${g.id}`}>{g.data.titulo}</a>{g.data.resumen && <p>{g.data.resumen}</p>}</li>)}
+</ul>
+
+<style>
+  .guias { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 1.5rem 2.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+  a { font-weight: 650; font-size: 1.1rem; }
+  p { margin: .25rem 0 0; color: var(--tinta-2); }
+</style>

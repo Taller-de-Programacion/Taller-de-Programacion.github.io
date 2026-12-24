@@ -1,0 +1,28 @@
+---
+// Los roles de una sola persona van destacados, de a dos por fila; los equipos, en columnas.
+import { docentes } from '../lib/datos';
+---
+<div class="docentes">
+  {docentes.map((g) => (
+    <section class:list={{ equipo: g.personas.length > 1 }}>
+      <h2>{g.rol}</h2>
+      <ul>{g.personas.map((p) => <li>{p.nombre}{p.contacto && <small>{p.contacto}</small>}</li>)}</ul>
+    </section>
+  ))}
+</div>
+
+<style>
+  .docentes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 2rem; margin-top: 2.5rem; }
+  section { padding-top: 1rem; border-top: 3px solid var(--tinta); }
+  h2 { margin: 0 0 .6rem; font-size: 1.05rem; font-weight: 500; font-stretch: 100%; color: var(--tinta-2); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { margin: 0; font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 700; font-stretch: 84%; line-height: 1.15; }
+  small { display: block; margin-top: .5rem; font-size: 1.05rem; font-weight: 400; font-stretch: 100%; line-height: 1.4; color: var(--tinta-2); overflow-wrap: anywhere; }
+  .equipo { grid-column: 1 / -1; }
+  .equipo ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); column-gap: 2rem; }
+  .equipo li { padding-block: .8rem; border-bottom: 1px solid var(--linea); font-size: 1.2rem; font-weight: 600; font-stretch: 100%; }
+  @media (max-width: 40rem) {
+    .docentes { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    .equipo li { padding-block: .6rem; }
+  }
+</style>

@@ -1,0 +1,24 @@
+---
+// Lista de desplegables, uno por grupo. El primero queda abierto.
+interface Props { grupos: string[]; contenido: (grupo: string) => any }
+const { grupos, contenido } = Astro.props;
+---
+<div class="desplegables">
+  {grupos.map((grupo, i) => (
+    <details open={i === 0}>
+      <summary>{grupo}</summary>
+      <div class="contenido">{contenido(grupo)}</div>
+    </details>
+  ))}
+</div>
+
+<style>
+  .desplegables { margin-top: 2rem; max-width: 46rem; border-bottom: 1px solid var(--linea); }
+  details { border-top: 1px solid var(--linea); }
+  summary { display: flex; align-items: center; justify-content: space-between; padding: .8rem .25rem; font-size: 1.2rem; font-weight: 650; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ''; width: .55rem; height: .55rem; margin-right: .35rem; border: solid var(--tinta-2); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  details[open] summary::after { transform: rotate(225deg); }
+  summary:hover { color: var(--enlace); }
+  .contenido { padding: 0 .25rem 1.1rem; }
+</style>

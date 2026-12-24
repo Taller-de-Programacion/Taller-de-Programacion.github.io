@@ -1,0 +1,17 @@
+---
+// Notas técnicas y links externos, por tema y en orden alfabético.
+// Los temas están en src/lib/temas.ts y los links en src/data/notas_externas.yaml.
+import { getCollection } from 'astro:content';
+import Desplegables from './Desplegables.astro';
+import Lista from './Lista.astro';
+import { notasExternas } from '../lib/datos';
+import { urlDe } from '../lib/publicaciones';
+import { temas } from '../lib/temas';
+const notas = [
+  ...(await getCollection('notas')).map((n) => ({ titulo: n.data.titulo, tema: n.data.tema, url: urlDe(n), detalle: n.id.slice(0, 4) })),
+  // De los links se muestra el sitio, para que se note que llevan afuera. Los propios son PDFs.
+  ...notasExternas.map((n) => ({ ...n, detalle: n.url.startsWith('/') ? 'PDF' : new URL(n.url).hostname.replace(/^www\./, '') })),
+].sort((a, b) => a.titulo.localeCompare(b.titulo, 'es') || b.detalle.localeCompare(a.detalle));
+const usados = temas.filter((t) => notas.some((n) => n.tema === t));
+---
+<Desplegables grupos={usados} contenido={(tema) => <Lista items={notas.filter((n) => n.tema === tema)} />} />
