@@ -1,0 +1,231 @@
+# Calendario del cuatrimestre. Es lo único que hay que tocar al empezar uno nuevo.
+#
+# - Las clases son semanales, a partir de primera_clase.
+# - En un feriado no hay clase: el material se corre una semana y los eventos
+#   (entregas, orales, devoluciones) quedan en su fecha.
+# - tema es el título de la semana. Se corre junto con el material.
+# - Un evento puede ser un texto, o marcarse así:
+#     - entrega: Entrega del TP 1       # se resalta y va al calendario
+#     - a_coordinar: Oral del TP 1      # sin día fijo, no va al calendario
+# - Si además abre o cierra un TP, se le agrega abre o cierra, y de ahí sale el
+#   cronograma de la portada (la reentrega va como "TP 1 (reentrega)"):
+#     - texto: Se habilita TP 1
+#       abre: TP 1
+#     - entrega: Entrega del TP 1
+#       cierra: TP 1
+# - Un material sin url se muestra como "próximamente".
+# - tipo puede ser: slides, handout, slides + handout, código, enunciado. Es opcional.
+
+cuatrimestre: 2026-2     # año y número de cuatrimestre
+primera_clase: 2026-08-18
+horario: 18:00 a 22:00
+feriados: []            # por ejemplo: [2026-10-13]
+
+# Trabajos del cronograma de la portada, en orden. Las fechas salen de los
+# eventos que los abren y los cierran, más abajo.
+trabajos:
+  - { nombre: TP 0, detalle: Onboarding }
+  - { nombre: TP 1, detalle: Sockets }
+  - { nombre: TP 2, detalle: Threads }
+  - { nombre: TP Final }
+
+semanas:
+  # Semana 1
+  - tema: Introducción, memoria y compilación
+    eventos:
+      - texto: Se habilita TP 0 (Onboarding) y recaps
+        abre: TP 0
+    material:
+      - nombre: "Introducción a la Materia"
+        tipo: slides
+        url: /assets/clase1.intro.a.la.materia.pdf
+      - nombre: "Onboarding"
+        tipo: enunciado
+        url: /assets/onboarding.pdf
+      - nombre: "Memoria en C/C++"
+        tipo: slides
+        url: /assets/clase1.memoria.pdf
+      - nombre: "Proceso de Compilación"
+        tipo: slides
+        url: /assets/clase1.proceso.de.compilacion.pdf
+      - nombre: "Buffer overflow"
+        tipo: código
+        url: https://github.com/eldipa/taller-clases/tree/master/memoria/src/cookie-buffer-overflow
+      - nombre: "Java más rápido que C"
+        tipo: código
+        url: https://github.com/eldipa/taller-clases/tree/master/memoria/src/java-faster-than-c
+
+  # Semana 2
+  - tema: Sockets
+    eventos:
+      - entrega: Cierra TP 0
+        cierra: TP 0
+      - texto: Se habilita TP 1 (Socket) y recaps
+        abre: TP 1
+    material:
+      - nombre: "Uso de AI en el Desarrollo"
+        tipo: slides + handout
+      - nombre: "Sockets TCP/IP"
+        tipo: slides + handout
+        url: https://eldipa.github.io/taller-clases/sockets-presentation
+      - nombre: "Sockets UDP"
+        tipo: slides
+        url: /assets/2018/introduccion_sockets_udp.pdf
+      - nombre: "Protocolo"
+        tipo: handout
+        url: https://github.com/eldipa/taller-clases/raw/master/sockets/bin/protocols-handout.pdf
+      - nombre: "Hands On Sockets TCP/IP en C++"
+        url: https://github.com/eldipa/hands-on-sockets-in-cpp
+      - nombre: "AI for Software Development"
+        url: https://eldipa.github.io/lectures/lectures/taller/taller-002--using-ai-for-dev.pdf
+      - nombre: "Clases C++"
+        tipo: handout
+        url: https://github.com/eldipa/taller-clases/raw/master/classes/bin/struct_and_classes-handout.pdf
+
+  # Semana 3
+  - tema: RAII, move semantics y herencia
+    eventos: []
+    material:
+      - nombre: "RAII C++"
+        tipo: handout
+        url: https://github.com/eldipa/taller-clases/raw/master/classes/bin/raii-handout.pdf
+      - nombre: "Const y Member Initialization List"
+        tipo: handout
+        url: https://github.com/eldipa/taller-clases/raw/master/classes/bin/const-handout.pdf
+      - nombre: "Pasaje y asignacion de objetos (Move Semantics)"
+        tipo: handout
+        url: https://github.com/eldipa/taller-clases/raw/master/moving/bin/moving-handout.pdf
+      - nombre: "Herencia y Polimorfismo"
+        tipo: handout
+        url: /assets/2018/polimorfismo-handout.pdf
+      - nombre: "Herencia y Polimorfismo"
+        tipo: slides
+        url: /assets/herencia_y_polimorfismo.pdf
+
+  # Semana 4
+  - tema: Threads
+    eventos:
+      - entrega: Entrega del TP 1 Sockets y recaps
+        cierra: TP 1
+      - a_coordinar: Oral del TP 1
+    material:
+      - nombre: "Introducción a Threads"
+        tipo: slides
+        url: /assets/2022/threads.pdf
+      - nombre: "Hands On Threads en C++"
+        url: https://github.com/eldipa/hands-on-threads
+      - nombre: "Recursos compartidos"
+        tipo: handout
+        url: https://github.com/eldipa/taller-clases/raw/master/shared-resources/bin/shared-resources-handout.pdf
+
+  # Semana 5
+  - tema: Queues y cliente-servidor
+    eventos:
+      - "Devolucion de correcciones del TP 1"
+      - texto: Se habilita reentrega TP 1
+        abre: TP 1 (reentrega)
+      - texto: Se habilita TP 2 (Threads)
+        abre: TP 2
+    material:
+      - nombre: "Queues Thread Safe"
+        url: /assets/2022/queues.pdf
+      - nombre: "Cliente-Servidor"
+        tipo: slides
+        url: https://github.com/eldipa/taller-clases/raw/master/client_server_arch/bin/client_server_arch.pdf
+      - nombre: "Cliente-Servidor"
+        tipo: handout
+        url: https://github.com/eldipa/taller-clases/raw/master/client_server_arch/bin/client_server_arch-handout.pdf
+
+  # Semana 6
+  - tema: Manejo de errores y templates
+    eventos:
+      - entrega: Entrega TP 1 (en caso de reentrega)
+        cierra: TP 1 (reentrega)
+    material:
+      - nombre: "Manejo de Errores"
+        tipo: handout
+        url: https://github.com/Taller-de-Programacion/clases/raw/master/manejodeerrores/bin/manejodeerrores-handout.pdf
+      - nombre: "Templates"
+        tipo: handout
+        url: https://github.com/Taller-de-Programacion/clases/raw/master/templates/bin/templates-handout.pdf
+      - nombre: "Templates"
+        tipo: slides
+        url: /assets/templates.pdf
+
+  # Semana 7
+  - tema: Operadores y smart pointers
+    eventos:
+      - entrega: Entrega del TP 2 Threads y recaps
+        cierra: TP 2
+      - a_coordinar: Oral del TP 2
+      - "Devolucion de correcciones del TP 1 (en caso de reentrega)"
+    material:
+      - nombre: "Sobrecarga de Operadores"
+        tipo: slides
+        url: /assets/2018/sobrecarga_de_operadores.pdf
+      - nombre: "Namespaces, friends and smart pointers"
+        tipo: slides
+        url: /assets/namespaces_friends_smart_pointers.pdf
+
+  # Semana 8
+  - tema: Interfaces gráficas y eventos
+    eventos:
+      - "Devolucion de correcciones del TP 2"
+      - texto: Se habilita reentrega TP 2
+        abre: TP 2 (reentrega)
+      - texto: Armado de grupos para el TP Final
+        abre: TP Final
+    material:
+      - nombre: "Bibliotecas GUI"
+        url: https://github.com/Taller-de-Programacion/clases/tree/feature/bibliotecas-gui/bibliotecas-gui
+      - nombre: "Programación Orientada a Eventos"
+        tipo: handout
+        url: /assets/2020/poe-2020.pdf
+      - nombre: "Programación Orientada a Eventos (2)"
+        tipo: handout
+        url: https://github.com/Taller-de-Programacion/clases/raw/master/prog_orientada_a_eventos/bin/poe-handout.pdf
+
+  # Semana 9
+  - eventos:
+      - entrega: Entrega TP 2 (en caso de reentrega)
+        cierra: TP 2 (reentrega)
+      - a_coordinar: Reunion del grupo con el docente (virtual)
+    material: []
+
+  # Semana 10
+  - eventos:
+      - "Devolucion de correcciones del TP 2 (en caso de reentrega)"
+      - a_coordinar: Reunion del grupo con el docente (virtual)
+    material: []
+
+  # Semana 11
+  - eventos:
+      - a_coordinar: Reunion del grupo con el docente (virtual)
+    material: []
+
+  # Semana 12
+  - eventos:
+      - a_coordinar: Reunion del grupo con el docente (virtual)
+    material: []
+
+  # Semana 13
+  - eventos:
+      - a_coordinar: Reunion del grupo con el docente (virtual)
+    material: []
+
+  # Semana 14
+  - eventos:
+      - a_coordinar: Reunion del grupo con el docente (virtual)
+    material: []
+
+  # Semana 15
+  - eventos:
+      - a_coordinar: Demo del TP Final con el docente (virtual)
+    material: []
+
+  # Semana 16
+  - eventos:
+      - a_coordinar: Demo del TP Final con el docente (virtual)
+        cierra: TP Final
+      - a_coordinar: Oral sobre el TP Final (virtual)
+    material: []

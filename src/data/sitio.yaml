@@ -1,0 +1,46 @@
+# Datos generales del sitio y menú principal.
+titulo: Taller de Programación
+codigos: 7542 / 9508 / TA045
+catedra: Cátedra Veiga
+facultad: Facultad de Ingeniería, UBA
+github: https://github.com/Taller-de-Programacion
+
+# /sercom redirige a esta dirección. Si el Sercom se muda, se cambia solo acá.
+sercom: https://9508.cercom.com.ar:62128/
+
+# Menú principal. paginas es el submenú que se ve dentro de cada sección.
+menu:
+  - nombre: Clases
+    url: /clases
+    paginas:
+      - { nombre: Programa, url: /clases }
+      - { nombre: Notas técnicas, url: /notas-tecnicas }
+      - { nombre: Consejos, url: /consejos }
+  - nombre: Trabajos prácticos
+    url: /trabajos-practicos
+    paginas:
+      - { nombre: Guías, url: /trabajos-practicos }
+      - { nombre: Enunciados, url: /enunciados }
+      - { nombre: Salón de la fama, url: /salon-de-la-fama }
+  - nombre: Institucional
+    url: /institucional
+    paginas:
+      - { nombre: Lo esencial, url: /institucional }
+      - { nombre: Inscripción, url: /inscripcion }
+      - { nombre: Régimen de cursada, url: /regimen-de-cursada }
+      - { nombre: Examen final, url: /final }
+      - { nombre: Docentes, url: /docentes }
+      - { nombre: Noticias, url: /noticias }
+  - nombre: Sercom
+    url: /sercom
+
+# Enlaces útiles que se muestran al costado de todas las guías.
+enlaces_guias:
+  - nombre: Pro Git, de Chacon y Straub
+    url: https://git-scm.com/book/en/v2
+  - nombre: Guía de Markdown
+    url: https://guides.github.com/features/mastering-markdown/
+  - nombre: Generar diagramas a partir de texto
+    url: https://plantuml.com/
+  - nombre: Versionado semántico
+    url: https://semver.org/lang/es/

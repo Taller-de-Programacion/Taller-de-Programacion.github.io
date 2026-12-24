@@ -1,0 +1,28 @@
+# Links a otros sitios y PDFs que se listan junto con las notas técnicas.
+# Para sumar uno, copiá un bloque. El tema tiene que ser uno de src/lib/temas.ts.
+# Un PDF propio va en public/assets/apuntes/ y se enlaza como /assets/apuntes/archivo.pdf
+
+- titulo: Patrones de diseño
+  tema: Diseño de software y juegos
+  url: https://refactoring.guru/es/design-patterns
+
+- titulo: Constant Rate Loop
+  tema: Diseño de software y juegos
+  url: https://book-of-gehn.github.io/articles/2019/10/23/Constant-Rate-Loop.html
+
+- titulo: Flujo de trabajo de GitHub (GitHub Flow)
+  tema: Herramientas y bibliotecas
+  url: https://docs.github.com/es/get-started/using-github/github-flow
+
+- titulo: "libSDL2pp: SDL2 para C++"
+  tema: Herramientas y bibliotecas
+  url: https://github.com/libSDL2pp/libSDL2pp
+
+- titulo: "Repaso de C++: verdadero o falso"
+  tema: Lenguaje C y C++
+  url: /assets/apuntes/cpp-verdadero-falso.pdf
+
+# Su licencia pide distribuirlo gratis, completo y sin modificar.
+- titulo: Apunte de Taller de Programación, de Gabriel Praino
+  tema: Lenguaje C y C++
+  url: /assets/apuntes/taller-de-programacion-praino.pdf

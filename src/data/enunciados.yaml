@@ -1,0 +1,70 @@
+# Enunciados. Para subir uno:
+#
+# 1. Guardá el PDF en public/assets/enunciados/AAAA-C/
+# 2. Copiá este bloque y completalo:
+#
+# - juego: Stardew Valley
+#   cursada: 2026-2                 # año y número de cuatrimestre
+#   pdf: 2026-2/stardew-valley.pdf  # dentro de public/assets/enunciados/
+#
+# El orden no importa: se muestran del más nuevo al más viejo.
+
+- juego: Stardew Valley
+  cursada: 2026-2
+  pdf: 2026-2/stardew-valley.pdf
+
+- juego: Argentum Online
+  cursada: 2026-1
+  pdf: 2026-1/argentum-online.pdf
+
+- juego: Need for Speed
+  cursada: 2025-2
+  pdf: 2025-2/need-for-speed.pdf
+
+- juego: Counter Strike 2D
+  cursada: 2025-1
+  pdf: 2025-1/counter-strike-2d.pdf
+
+- juego: Duck Game
+  cursada: 2024-2
+  pdf: 2024-2/duck-game.pdf
+
+- juego: Jazz Jackrabbit 2
+  cursada: 2024-1
+  pdf: 2024-1/jazz-jackrabbit-2.pdf
+
+- juego: Worms
+  cursada: 2023-2
+  pdf: 2023-2/worms.pdf
+
+- juego: Left 4 Dead
+  cursada: 2023-1
+  pdf: 2023-1/left-4-dead.pdf
+
+- juego: Ajedrez Cuántico
+  cursada: 2021-2
+  pdf: 2021-2/ajedrez-cuantico.pdf
+
+- juego: Wolfenstein 3D
+  cursada: 2020-2
+  pdf: 2020-2/wolfenstein-3d.pdf
+
+- juego: Micromachines
+  cursada: 2019-2
+  pdf: 2019-2/micromachines.pdf
+
+- juego: Portal
+  cursada: 2019-1
+  pdf: 2019-1/portal.pdf
+
+- juego: Dune
+  cursada: 2018-2
+  pdf: 2018-2/dune.pdf
+
+- juego: Tower Defense
+  cursada: 2017-2
+  pdf: 2017-2/tower-defense.pdf
+
+- juego: Z, juego de estrategia en tiempo real
+  cursada: 2017-1
+  pdf: 2017-1/z.pdf
