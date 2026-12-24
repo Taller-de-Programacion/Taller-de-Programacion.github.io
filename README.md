@@ -1,117 +1,103 @@
-# Taller de programación I
+# Taller de Programación
 
-Sitio no oficial de la materia 7542/9508/TA045 - Taller de programación I
+Sitio de la materia 7542/9508/TA045 - Taller de Programación. Está hecho con
+[Astro](https://astro.build): el contenido se escribe en Markdown y YAML, y se
+publica como HTML estático en GitHub Pages.
 
-## Como contribuir
+## Qué archivo editar
 
-### Clone
+| Para cambiar | Archivo |
+|---|---|
+| Fechas, horario, feriados, material, entregas | `src/data/cursada.yaml` |
+| Equipo docente | `src/data/docentes.yaml` |
+| Enunciados de los TPs | `src/data/enunciados.yaml` |
+| Salón de la fama | `src/data/proyectos.yaml` |
+| Menú, dirección del Sercom | `src/data/sitio.yaml` |
+| Texto de una página | `src/content/paginas/` |
+| Noticias | `src/content/noticias/` |
+| Notas técnicas | `src/content/notas/` |
+| Links a otros sitios y PDFs en las notas técnicas | `src/data/notas_externas.yaml` |
+| PDFs e imágenes | `public/assets/` (se enlazan como `/assets/archivo.pdf`) |
+| Colores y tipografía | `src/styles/global.css` |
 
-Primero clonamos el sitio
+Para un cambio chico alcanza con editar el archivo desde la web de GitHub. Si un
+YAML tiene un error (una fecha inválida, un PDF que no existe), la compilación
+falla, indica el campo y el sitio publicado queda como estaba.
+
+### Empezar un cuatrimestre
+
+En `src/data/cursada.yaml` cambiá `cuatrimestre`, `primera_clase` y `feriados`.
+La tabla de fechas de la portada se arma con los eventos del programa que abren o
+cierran un TP; no hay que cargarlo aparte.
+Las demás fechas se calculan solas, también las del calendario que se descarga o
+se suscribe desde Clases (`/cursada.ics` y `/entregas.ics`). La noticia de inicio se crea con:
 
 ```shell
-$ git clone https://github.com/Taller-de-Programacion/Taller-de-Programacion.github.io.git
-Cloning into 'Taller-de-Programacion.github.io'...
-remote: Counting objects: ...
-...
-Checking connectivity... done.
+python3 scripts/inicio_de_clases.py 18/08/2026 01/12/2026
 ```
 
-o bien, lo actualizamos si ya lo teníamos clonado localmente
+### Subir un enunciado
 
-```shell
-$ cd Taller-de-Programacion.github.io
-$ git pull
-Already up-to-date.
-```
-
-### Agregar un post
-
-Simplemente escribir un post dentro de la carpeta ```_posts/[año]``` con un nombre sin espacios con el formato ```[año]-[mes]-[dia]-[nombre-del-post].md```.
-Cada post debe tener un encabezado de la forma
+1. Guardá el PDF en `public/assets/enunciados/2026-2/` (año y cuatrimestre).
+2. Agregalo en `src/data/enunciados.yaml`:
 
 ```yaml
+- juego: Stardew Valley
+  cursada: 2026-2
+  pdf: 2026-2/stardew-valley.pdf
+```
+
+### Sumar un trabajo al salón de la fama
+
+En `src/data/proyectos.yaml`, copiá el bloque de ejemplo que está al principio y
+completalo. El video es el link de YouTube, tal como lo da el navegador.
+
+### Agregar una noticia o una nota técnica
+
+Creá un archivo `AAAA-MM-DD-titulo-sin-espacios.md` en `src/content/noticias/`
+o en `src/content/notas/`. El nombre define la fecha y la dirección:
+
+```markdown
 ---
-layout: post
-title: titulo-aqui
-author: tu-nombre
-date: la-fecha-de-publicacion
-
+titulo: Título de la nota
+autor: Tu nombre
+tema: Sockets y threads   # solo en las notas técnicas
+etiquetas: [C++, Sockets]
 ---
 
+Texto en Markdown.
 ```
 
-### Verificar localmente el post
+Las notas se agrupan por `tema`. Los temas posibles están en `src/lib/temas.ts`;
+para sumar uno, agregalo a esa lista.
 
-Estando dentro de la carpeta ```Taller-de-Programacion.github.io```, levantamos el sitio con docker
-Se utilizará la imagen ```jekyll/jekyll:pages``` del proyecto [jekyll/docker](https://github.com/jekyll/docker) ya que es la más similar a github-pages.
+### Agregar una página
 
-El comando ```run``` creara un container a partir de la imagen. Es necesario hacerlo una sólo vez: con los comandos ```start``` y ```stop``` podremos iniciar y detener el container sin necesidad de crearlo desde cero.
+Creá `src/content/paginas/mi-pagina.md`. Se publica en `/mi-pagina`:
+
+```markdown
+---
+titulo: Mi página
+guia: true        # opcional: la suma a la lista de guías
+resumen: De qué trata.
+---
+
+Texto en Markdown.
+```
+
+Para que aparezca en el menú, agregala en `src/data/sitio.yaml`. Si el archivo
+termina en `.mdx`, puede incluir `<Calendario />`, `<Cursada />`, `<Docentes />`,
+`<Enunciados />`, `<Guias />`, `<Noticias />` y `<Proyectos />`.
+
+## Verlo localmente
+
+Hace falta [Node.js](https://nodejs.org) 22.23.4 o posterior.
 
 ```shell
-$ JEKYLL_VERSION=3.6
-$ sudo docker run --name TallerPages \
-                  -v $(pwd):/srv/jekyll -p 127.0.0.1:4000:4000 \
-                  jekyll/jekyll:$JEKYLL_VERSION \
-                  jekyll serve --watch
-Unable to find image 'jekyll/jekyll:3.6' locally
-3.6: Pulling from jekyll/jekyll
-1160f4abea84: Pull complete
-7e624458e890: Pull complete
-...
-Status: Downloaded newer image for jekyll/jekyll:3.6
-Fetching gem metadata from https://rubygems.org/...........
-Fetching gem metadata from https://rubygems.org/.
-Resolving dependencies....
-Installing ...
-....
-Installing github-pages
-Bundle complete! 2 Gemfile dependencies, 64 gems now installed.
-Bundled gems are installed into `/usr/local/bundle`
-Configuration file: /srv/jekyll/_config.yml
-            Source: /srv/jekyll
-       Destination: /srv/jekyll/_site
-      Generating...
-                    done.
- Auto-regeneration: enabled for '/srv/jekyll'
-Configuration file: /srv/jekyll/_config.yml
-    Server address: http://0.0.0.0:4000/
-  Server running... press ctrl-c to stop.
+npm install
+npm run dev
 ```
 
-Este último comando:
- 1. descarga de la internet la *imagen* ```jekyll/jekyll:3.6```. Si la imagen ya esta descargada este paso se ignora. Actualmente la version de ```jekyll``` usada por ```github``` es la 3.6.
- 1. crea un *container* de docker tal que:
-    - ```--name TallerPages``` es el nombre único y simbólico del container.
-    - ```-v $(pwd):/srv/jekyll``` indica que la carpeta virtual dentro del container ```/srv/jekyll``` debe en realidad mapearse a la carpeta real ```$(pwd)``` (el directorio actual).
-    - ```-p 127.0.0.1:4000:4000``` indica que el puerto virtual dentro del container ```4000``` debe mapearse al puerto real ```4000``` sobre la interfaz ```127.0.0.1```. Cambiar esta interfaz por ```0.0.0.0``` para exportar el servicio hacia afuera del host.
-    - ```jekyll/jekyll:$JEKYLL_VERSION``` indica que imagen usar como punto de partida para el container
-    - ```jekyll serve --watch``` En este caso, jekyll servirá el sitio (y lo actualizará si hay un cambio en los fuentes). Agregar ```--drafts``` para que se sirvan tambien los drafts de jekyll.
- 1. finalmente se ejecuta el comando ```jekyll serve --watch```. Este a su vez
-    1. Instala ciertos paquetes con ```apk``` (son los "fetchs" de la salida del comando anterior).
-    1. Instala ciertas gemas de ruby con ```bundle```, entre ellas ```github-pages``` (son los "Installing" de la salida anterior).
-    1. Corre finalmente jekyll con los parámetros pasados.
-
-> Nota: A veces los permisos se alteran y pueden terminar mapeandose a un grupo inválido con GID 65533, asegurarse de corregirlo
-```chown``` para evitar errores al levantar el servidor.
-
-El container puede ser detenido y reiniciado con:
-
-```shell
-$ sudo docker stop TallerPages
-```
-
-```shell
-$ sudo docker start -a TallerPages
-```
-
-> Nota: el flag ```-a``` es opcional y permite *attachear* la consola del container a la terminal actual, útil para ver los logs de jekyll.
-
-> Nota: uno puede crear un container temporal agregando el parametro ```--rm``` al comando ```docker run``` pero crear un container no temporal y detenerlo es mas eficiente a la larga: al reiniciar el container ninguna de las dependencias de debe ser descargada ni instalada de nuevo.
-
-> Nota: si tienes problemas con la creacion del sitio prueba en borrar el contenido de ```_site``` y de borrar el archivo ```Gemfile.lock```. Lo primero forzara a ```jekyll``` a recrear todo el sitio de nuevo mientras que lo segundo forzara a instalar las ultimas versiones de las dependencias.
-
-### Proponer el post
-
-Habiendo probado localmente el post es hora de proponerlo para que sea integrado al sitio oficialmente.
-Basta con solo commitearlo y hacer un Pull Request.
-
+`npm run build` valida y compila todo en `dist/`, igual que al publicar. Después,
+`python3 scripts/revisar_links.py` busca links internos rotos; también corre en
+cada pull request.
