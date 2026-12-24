@@ -12,6 +12,7 @@ publica como HTML estático en GitHub Pages.
 | Equipo docente | `src/data/docentes.yaml` |
 | Enunciados de los TPs | `src/data/enunciados.yaml` |
 | Salón de la fama | `src/data/proyectos.yaml` |
+| Resultados de las encuestas | `src/data/encuestas.yaml` |
 | Menú, dirección del Sercom | `src/data/sitio.yaml` |
 | Texto de una página | `src/content/paginas/` |
 | Noticias | `src/content/noticias/` |

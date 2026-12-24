@@ -1,0 +1,7 @@
+---
+// Links a los resultados de las encuestas. Salen de src/data/encuestas.yaml.
+import { encuestas, nombreCuatrimestre } from '../lib/datos';
+---
+<ul>
+  {encuestas.map((e) => <li><a href={e.resultados}>Resultados del {nombreCuatrimestre(e.cursada)}</a></li>)}
+</ul>

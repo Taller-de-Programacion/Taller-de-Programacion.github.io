@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
 import Calendario from '../components/Calendario.astro';
 import Cursada from '../components/Cursada.astro';
 import Docentes from '../components/Docentes.astro';
+import Encuestas from '../components/Encuestas.astro';
 import Enunciados from '../components/Enunciados.astro';
 import Guias from '../components/Guias.astro';
 import Noticias from '../components/Noticias.astro';
@@ -26,7 +27,7 @@ const guias = guia
 const indice = headings.filter((h) => h.depth === 2);
 const conLateral = indice.length > 1 || guias.length > 0 || enlaces.length > 0;
 // Componentes que se pueden usar en cualquier .mdx sin importarlos.
-const components = { Calendario, Cursada, Docentes, Enunciados, Guias, Noticias, Proyectos };
+const components = { Calendario, Cursada, Docentes, Encuestas, Enunciados, Guias, Noticias, Proyectos };
 ---
 <Base titulo={titulo} descripcion={pagina.data.resumen} seccion={guia ? '/trabajos-practicos' : undefined}>
   <div class:list={{ pagina: conLateral }}>

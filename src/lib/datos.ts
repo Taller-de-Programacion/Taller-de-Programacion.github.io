@@ -4,6 +4,7 @@ import { existsSync, statSync } from 'node:fs';
 import { parse } from 'yaml';
 import { z } from 'astro/zod';
 import cursadaYaml from '../data/cursada.yaml?raw';
+import encuestasYaml from '../data/encuestas.yaml?raw';
 import enunciadosYaml from '../data/enunciados.yaml?raw';
 import docentesYaml from '../data/docentes.yaml?raw';
 import notasExternasYaml from '../data/notas_externas.yaml?raw';
@@ -117,6 +118,11 @@ export const proyectos = leer('proyectos.yaml', proyectosYaml, z.array(z.strictO
   codigo: url.optional(),
   licencia: z.string().optional(),
   web: url.optional(),
+}))).sort(masNuevoPrimero);
+
+export const encuestas = leer('encuestas.yaml', encuestasYaml, z.array(z.strictObject({
+  cursada: cuatrimestre,
+  resultados: url,
 }))).sort(masNuevoPrimero);
 
 export const enunciados = leer('enunciados.yaml', enunciadosYaml, z.array(z.strictObject({

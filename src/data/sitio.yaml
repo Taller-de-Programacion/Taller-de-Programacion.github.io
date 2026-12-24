@@ -31,6 +31,8 @@ menu:
       - { nombre: Examen final, url: /final }
       - { nombre: Docentes, url: /docentes }
       - { nombre: Noticias, url: /noticias }
+  - nombre: Encuestas
+    url: /encuestas
   - nombre: Sercom
     url: /sercom
 
