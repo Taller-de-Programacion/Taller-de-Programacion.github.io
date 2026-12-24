@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Cursada from '../components/Cursada.astro';
 import Proyectos from '../components/Proyectos.astro';
-import { sitio } from '../lib/datos';
+import { proyectos, sitio } from '../lib/datos';
+const LIMITE = 16;
 ---
 <Base>
   <section class="portada">
@@ -16,8 +17,8 @@ import { sitio } from '../lib/datos';
   <Cursada />
   <section class="fama">
     <h2>Salón de la fama</h2>
-    <p>Trabajos grupales de otros cuatrimestres. <a href="/salon-de-la-fama">Ver todos</a></p>
-    <Proyectos limite={4} />
+    <p>Trabajos grupales de otros cuatrimestres.{proyectos.length > LIMITE && <> <a href="/salon-de-la-fama">Ver todos</a></>}</p>
+    <Proyectos limite={LIMITE} />
   </section>
 </Base>
 
