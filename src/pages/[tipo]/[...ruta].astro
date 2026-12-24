@@ -1,0 +1,37 @@
+---
+// Noticias (/news/...) y notas técnicas (/blog/...).
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { fechaLarga } from '../../lib/datos';
+import { fechaDe, prefijo, publicaciones, resumenDe, urlDe, type Tipo } from '../../lib/publicaciones';
+
+export async function getStaticPaths() {
+  const todas = await Promise.all((['noticias', 'notas'] as Tipo[]).map(publicaciones));
+  return todas.flat().map((post) => ({
+    params: { tipo: prefijo[post.collection], ruta: urlDe(post).split('/').slice(2).join('/').replace(/\.html$/, '') },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { titulo, autor, etiquetas } = post.data;
+const { Content } = await render(post);
+const nota = post.collection === 'notas';
+const fecha = fechaDe(post.id);
+---
+<Base titulo={titulo} descripcion={resumenDe(post)} seccion={nota ? '/clases' : '/institucional'}>
+  <article class="prosa">
+    <h1>{titulo}</h1>
+    <p class="datos">
+      <time datetime={fecha}>{fechaLarga(fecha)} de {fecha.slice(0, 4)}</time>{autor && `, por ${autor}`}{etiquetas.length > 0 && ` · ${etiquetas.join(', ')}`}
+    </p>
+    <Content />
+    <p class="volver"><a href={nota ? '/notas-tecnicas' : '/noticias'}>{nota ? 'Todas las notas técnicas' : 'Todas las noticias'}</a></p>
+  </article>
+</Base>
+
+<style>
+  .datos { color: var(--tinta-2); margin: -1rem 0 2rem; }
+  .volver { margin-top: 3rem; }
+  .prosa :global(pre) { max-width: 60rem; }
+</style>

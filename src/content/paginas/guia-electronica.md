@@ -1,17 +1,12 @@
 ---
-layout: main-topic-page
-title: Entrega digital en GitHub y Sercom
-sidebar-include: sidebar-guia-electronica.html
-permalink: /guia-electronica
-hide_post_meta: true
-tags: [Trabajos Prácticos]
-nav-trabajos-practicos: active
-
+titulo: Entrega digital en GitHub y Sercom
+guia: true
+resumen: Del repositorio al release, y del release a la corrección.
 ---
 
 La entrega digital consta de subir el trabajo a un repositorio
 en GitHub, hacer un release y subir el release al
-<a href="{{ site.sercom_url }}" target="_blank">Sercom</a>.
+[Sercom](/sercom).
 
 Este es un *proceso habitual en la industria* desde el control
 de versiones al release.
@@ -33,8 +28,7 @@ Estos son:
 Los repositorios son **privados** y no deben ser compartidos para evitar
 plagios.
 
-Los podrás **encontrar** en el grupo <a href="https://github.com/Taller-de-Programacion-TPs"
-target="_blank">Taller-de-Programacion-TPs (Github)</a>
+Los podrás **encontrar** en el grupo [Taller-de-Programacion-TPs (Github)](https://github.com/Taller-de-Programacion-TPs)
 
 ## Evolución del proyecto
 
@@ -63,7 +57,7 @@ locales y los publica en el repositorio de GitHub.
 Se recomienda hacer el ciclo de `git add`, `git commit` y `git push`
 *frecuentemente* introduciendo cambios pequeños y con buenos comentarios.
 
-<img style="max-width: 100%;" src="assets/img/git/06_commit_push.png" />
+![Terminal con git add, git commit y git push](/assets/img/git/06_commit_push.png)
 
 Podes leer mas sobre `git` en el libro público y gratuito [Pro
 Git](https://git-scm.com/book/en/v2)
@@ -84,7 +78,7 @@ Asimismo es obligatorio incluir sangría (<em>indent</em>) en el código
 fuente con longitud de entre dos y cuatro espacios.
 
 Se debe utilizar el conjunto de caracteres
-<a href="http://es.wikipedia.org/wiki/UTF8" target="_blank">UTF-8</a>
+[UTF-8](http://es.wikipedia.org/wiki/UTF8)
 para la codificación de los archivos que conforman el código fuente.
 
 Nota: cuando el enunciado no mencione el tratamiento de errores,
@@ -94,11 +88,11 @@ ejecución exitosa y uno ante una situación de error.
 ## Release de la solución
 
 Una vez que consideres que tu trabajo esta listo para ser subido al
-<a href="{{ site.sercom_url }}" target="_blank">Sercom</a>, tenes
+[Sercom](/sercom), tenes
 que hacer un *release*. No te olvides de verificar que hayas subido
 a GitHub todos tus cambios con un `git push`.
 
-<img style="max-width: 100%;" src="assets/img/git/07_check.png" />
+![Repositorio en GitHub con los cambios subidos](/assets/img/git/07_check.png)
 
 Un *release* no es más que una marca o tag que indica un momento
 fijo en la historia de tu repositorio. El nombre del tag es
@@ -110,10 +104,9 @@ ellos.
 
 Pone como **título del release** el **mismo** número.
 
-<img style="max-width: 80%;" src="assets/img/git/08_release.png" />
+![Formulario de GitHub para crear un release](/assets/img/git/08_release.png)
 
-Recorda que podrás **encontrar** en el grupo <a href="https://github.com/Taller-de-Programacion-TPs"
-target="_blank">Taller-de-Programacion-TPs (Github)</a> **tus** proyectos.
+Recorda que podrás **encontrar** en el grupo [Taller-de-Programacion-TPs (Github)](https://github.com/Taller-de-Programacion-TPs) **tus** proyectos.
 
 ## Entrega en el Sercom
 
@@ -158,11 +151,11 @@ y la mejora continua.
 El docente podrá
 seleccionar fragmentos de código
 
-<img style="max-width: 60%;" src="assets/img/git/14_file_issue.png" />
+![Selección de un fragmento de código en GitHub para abrir un issue](/assets/img/git/14_file_issue.png)
 
 y crear tickets o issues:
 
-<img style="max-width: 100%;" src="assets/img/git/15_fill_issue.png" />
+![Formulario de GitHub para completar un issue](/assets/img/git/15_fill_issue.png)
 
 *Es muy importante que el alumno repase los temas de la clase en
 compañía de las correcciones.*

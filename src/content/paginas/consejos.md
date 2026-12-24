@@ -1,12 +1,7 @@
 ---
-layout: main-topic-page
-title: Consejos para Cursar Taller
-sidebar-include: sidebar-guia-electronica.html
-permalink: /consejos
-hide_post_meta: true
-tags: [Trabajos Prácticos]
-nav-trabajos-practicos: active
-
+titulo: Consejos para cursar Taller
+guia: true
+resumen: Cómo organizar el tiempo y aprovechar la materia.
 ---
 
 Taller es una materia intensa. No es difícil pero es demandante y tiene
@@ -189,5 +184,3 @@ así que **no eres el único**.
 
 Nadie quiere señalar con el dedo a nadie: el objetivo es mostrar los
 errores, charlarlo y ver como arreglaros.
-
-

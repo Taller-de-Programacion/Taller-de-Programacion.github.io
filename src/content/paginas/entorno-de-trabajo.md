@@ -1,16 +1,11 @@
 ---
-layout: main-topic-page
-title: Entorno de trabajo
-sidebar-include: sidebar-guia-electronica.html
-permalink: /entorno-de-trabajo
-hide_post_meta: true
-tags: [Trabajos Prácticos]
-nav-trabajos-practicos: active
-
+titulo: Entorno de trabajo
+guia: true
+resumen: Compilar y probar con las mismas herramientas que el Sercom.
 ---
 
 El sistema de entregas
-<a href="{{ site.sercom_url }}" target="_blank">Sercom</a> compila y
+[Sercom](/sercom) compila y
 testea los trabajos en un Ubuntu Focal 20.04 de 64 bits.
 
 Como compilador de C/C++ se usa el GCC 9.3.0; y para la verificación se
@@ -167,7 +162,7 @@ $ sudo docker pull eldipa/sercom-student-ubuntu
 
 Para crearte un container usado dicha imagen deberás ejecutar:
 
-```shll
+```shell
 $ sudo docker run --name taller -it -w /mnt/ -v /home/user/wd:/mnt/ eldipa/sercom-student-ubuntu bash
 ```
 

@@ -1,12 +1,7 @@
 ---
-layout: main-topic-page
-title: Documentación requerida para el TP Grupal Final
-permalink: /documentacion-requerida
-sidebar-include: sidebar-trabajos-practicos.html
-hide_post_meta: true
-nav-trabajos-practicos: active
-tags: [Trabajos Prácticos]
-
+titulo: Documentación requerida para el TP Final
+guia: true
+resumen: Los tres manuales que acompañan al trabajo final.
 ---
 
 Para el trabajo práctico final el grupo deberá presentar tres documentos
@@ -105,5 +100,3 @@ Hay algo que crean que debería darse en Taller? Indiquenlos también.
 Cuales fueron los puntos más problemáticos? Pudieron llegar con todo?
 Hay errores conocidos? Si volvieran hacer el proyecto, que cambiarían
 (a nivel código o a nivel organizacional).
-
-

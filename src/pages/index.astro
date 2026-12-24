@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Cursada from '../components/Cursada.astro';
+import Proyectos from '../components/Proyectos.astro';
+import { sitio } from '../lib/datos';
+---
+<Base>
+  <section class="portada">
+    <div>
+      <h1>{sitio.titulo}</h1>
+      <p class="catedra">{sitio.catedra}</p>
+      <p class="codigos">{sitio.codigos}</p>
+    </div>
+    <div class="escudo" role="img" aria-label="Facultad de Ingeniería, Universidad de Buenos Aires"></div>
+  </section>
+  <Cursada />
+  <section class="fama">
+    <h2>Salón de la fama</h2>
+    <p>Trabajos grupales de otros cuatrimestres. <a href="/salon-de-la-fama">Ver todos</a></p>
+    <Proyectos limite={4} />
+  </section>
+</Base>
+
+<style>
+  .portada { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: clamp(2.5rem, 7vw, 5rem) clamp(2.5rem, 6vw, 4rem); }
+  h1 { font-size: clamp(2.6rem, 8vw, 5.5rem); font-stretch: 78%; font-weight: 750; line-height: .98; letter-spacing: -.015em; word-spacing: .08em; max-width: 12ch; margin: 0; }
+  .codigos { font-family: var(--mono); color: var(--tinta-2); margin: .4rem 0 0; }
+  .catedra { margin: 1.25rem 0 0; font-size: 1.45rem; font-weight: 650; font-stretch: 88%; }
+  .fama { margin-top: clamp(3rem, 7vw, 5rem); }
+  /* La imagen solo tiene la forma; el color sale del tema. */
+  .escudo { flex: none; width: clamp(5rem, 22vw, 17rem); aspect-ratio: 1; background: var(--tinta); mask: url('/images/escudo-fiuba.webp') center / contain no-repeat; }
+  @media (max-width: 34rem) { .escudo { display: none; } }
+</style>
