@@ -13,6 +13,67 @@
 # El orden no importa: se muestran del más nuevo al más viejo.
 # Si un texto lleva dos puntos, va entre comillas.
 
+- juego: Stardew Valley
+  cursada: 2026-2
+  video: https://youtu.be/FDqIHvO-GOA
+  equipo:
+    - Bernardo Zmijak
+    - Facundo Vila
+    - Facundo Lattandi
+    - Gerónimo Carullo
+  codigo: https://github.com/FIUBA-return-0/tp-grupal-taller-g10
+
+- juego: Stardew Valley
+  cursada: 2026-2
+  video: https://www.youtube.com/watch?v=1SJ7cw8v7RA
+  equipo:
+    - Avril Victoria Morfeo Zerbi
+    - Lourdes Verónica Lier
+    - Melina Canal
+    - Sofía Alvarado Mudir
+  codigo: https://github.com/AvrilMZ/Stardew_Valley
+  licencia: GLP-2.0
+
+- juego: Argentum Online
+  cursada: 2026-1
+  video: https://www.youtube.com/watch?v=F_oyiC2E7cQ
+  equipo:
+    - Oriana Toscano Trillo
+    - Nicolás Olivieri
+    - Bono Neer
+    - Bogdan Skorokhod
+  codigo: https://github.com/Nicolas-Olivieri/taller-tp-grupal
+  web: https://nicolas-olivieri.github.io/taller-tp-grupal/
+
+- juego: Need for Speed 2D
+  cursada: 2025-2
+  video: https://www.youtube.com/watch?v=-cDc5vS0qgA
+  equipo:
+    - Ignacio Zanoni Mutti
+    - Gerónimo Fanti
+    - Gonzalo Dominguez
+    - Manuel Politis Kufa
+
+- juego: Need for Speed 2D
+  cursada: 2025-2
+  video: https://www.youtube.com/watch?v=CNmGRz790ak
+  equipo:
+    - Gustavo Scilingo
+    - Ivan Fuschetto
+    - Luis Condoriz
+    - Nicolas Rossi
+
+- juego: Counter Strike 2D
+  cursada: 2025-1
+  video: https://www.youtube.com/watch?v=SuIemh6AR5s&feature=youtu.be
+  equipo:
+    - Camila Mantilla
+    - Jonathan Dominguez
+    - Marcos Navarro
+    - Mateo Serrano
+  codigo: https://github.com/dominguez-j/Taller-Veiga/tree/main/CS2D
+  licencia: GPL-2.0
+
 - juego: Duck Game
   cursada: 2024-2
   video: https://www.youtube.com/watch?v=VmtJ_JqwkxE
@@ -94,4 +155,3 @@
     - Damián Cassinotti
     - Juan Pablo Rombolá
   codigo: https://github.com/JuampiRombola/TowerDefense
-  licencia: sin licencia
