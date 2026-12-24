@@ -86,8 +86,12 @@ export const descripcionSitio = `${sitio.titulo}, ${sitio.catedra}. ${sitio.facu
 export const docentes = leer('docentes.yaml', docentesYaml, z.array(z.strictObject({
   rol: z.string(),
   personas: z.array(z.union([
-    z.string().transform((nombre) => ({ nombre, contacto: undefined })),
-    z.strictObject({ nombre: z.string(), contacto: z.string().optional() }),
+    z.string().transform((nombre) => ({ nombre, contacto: undefined, github: undefined })),
+    z.strictObject({
+      nombre: z.string(),
+      contacto: z.string().optional(),
+      github: z.string().regex(/^[A-Za-z\d](-?[A-Za-z\d])*$/, 'github lleva solo el usuario, sin @ ni la dirección').optional(),
+    }),
   ])),
 })));
 

@@ -1,6 +1,6 @@
 # Equipo docente, en el orden en que se muestra.
-# Para sumar a alguien alcanza con una línea con su nombre. Si además lleva un
-# contacto, va como en JTP.
+# Para sumar a alguien alcanza con una línea con su nombre. Si además lleva
+# contacto o GitHub (solo el usuario), va como en JTP. Los dos son opcionales.
 
 - rol: Titular a cargo
   personas:
@@ -11,14 +11,23 @@
   personas:
     - nombre: Martín Di Paola
       contacto: martinp.dipaola at gmail.com
+      github: eldipa
 
 - rol: Ayudantes
   personas:
-    - Leonardo Giampieri
-    - Mateo Capon
-    - Abril Diaz Miguez
-    - Mateo Serrano
-    - Jonathan Dominguez
-    - Mateo Pautaso
-    - Tiago Calderon
-    - Agustin Bermudez
+    - nombre: Leonardo Giampieri
+      github: leogm99
+    - nombre: Mateo Capon
+      github: mateocapon
+    - nombre: Abril Diaz Miguez
+      github: Pandamos
+    - nombre: Mateo Serrano
+      github: Mateo-Serrano-2004
+    - nombre: Jonathan Dominguez
+      github: dominguez-j
+    - nombre: Mateo Pautaso
+      github: MateoGonzalezPautaso
+    - nombre: Tiago Calderon
+      github: tiagocalderon
+    - nombre: Agustin Bermudez
+      github: AgBermudez

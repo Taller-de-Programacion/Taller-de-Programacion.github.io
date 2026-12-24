@@ -1,12 +1,13 @@
 ---
 // Los roles de una sola persona van destacados, de a dos por fila; los equipos, en columnas.
 import { docentes } from '../lib/datos';
+import IconoGithub from './IconoGithub.astro';
 ---
 <div class="docentes">
   {docentes.map((g) => (
     <section class:list={{ equipo: g.personas.length > 1 }}>
       <h2>{g.rol}</h2>
-      <ul>{g.personas.map((p) => <li>{p.nombre}{p.contacto && <small>{p.contacto}</small>}</li>)}</ul>
+      <ul>{g.personas.map((p) => <li>{p.nombre}{p.github && <a href={`https://github.com/${p.github}`} aria-label={`GitHub de ${p.nombre}`} title={`GitHub: ${p.github}`}><IconoGithub /></a>}{p.contacto && <small>{p.contacto}</small>}</li>)}</ul>
     </section>
   ))}
 </div>
@@ -17,6 +18,10 @@ import { docentes } from '../lib/datos';
   h2 { margin: 0 0 .6rem; font-size: 1.05rem; font-weight: 500; font-stretch: 100%; color: var(--tinta-2); }
   ul { list-style: none; margin: 0; padding: 0; }
   li { margin: 0; font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 700; font-stretch: 84%; line-height: 1.15; }
+  /* El margen negativo compensa el relleno, que agranda la zona para tocar. */
+  a { display: inline-block; margin: -.4rem 0 -.4rem .1rem; padding: .4rem; color: var(--tinta-2); line-height: 1; vertical-align: middle; }
+  a:hover { color: var(--enlace); }
+  a :global(svg) { display: block; width: 1.25rem; height: 1.25rem; }
   small { display: block; margin-top: .5rem; font-size: 1.05rem; font-weight: 400; font-stretch: 100%; line-height: 1.4; color: var(--tinta-2); overflow-wrap: anywhere; }
   .equipo { grid-column: 1 / -1; }
   .equipo ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); column-gap: 2rem; }
