@@ -1,9 +1,9 @@
 ---
-titulo: "Fechas de Finales 2º Cuat. 2013"
+titulo: "Fechas de Finales 2° Cuat. 2013"
 autor: Pablo Roca
 ---
 
-Se comunica a los alumnos que las fechas correspondientes a los finales del 2º cuatrimestre de 2013 serán los siguientes días Martes:
+Se comunica a los alumnos que las fechas correspondientes a los finales del 2° cuatrimestre de 2013 serán los siguientes días Martes:
 
 * 10/12/2013
 

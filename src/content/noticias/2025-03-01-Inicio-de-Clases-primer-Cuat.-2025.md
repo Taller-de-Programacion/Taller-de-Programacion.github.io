@@ -1,5 +1,5 @@
 ---
-titulo: "Inicio de Clases - 1er Cuat. 2025"
+titulo: "Inicio de Clases - 1° Cuat. 2025"
 autor: Martin Di Paola
 ---
 

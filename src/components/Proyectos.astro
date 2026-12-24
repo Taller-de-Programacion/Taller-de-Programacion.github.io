@@ -3,7 +3,6 @@
 import { nombreCuatrimestre, proyectos } from '../lib/datos';
 interface Props { limite?: number }
 const { limite } = Astro.props;
-const conector = new Intl.ListFormat('es-AR');
 ---
 <ul class="proyectos">
   {proyectos.slice(0, limite).map((p) => (
@@ -11,9 +10,11 @@ const conector = new Intl.ListFormat('es-AR');
       <a class="video" href={`https://www.youtube.com/watch?v=${p.video}`}>
         <img src={`https://i.ytimg.com/vi/${p.video}/hqdefault.jpg`} alt={`Ver el video de ${p.juego}`} width="480" height="360" loading="lazy" />
       </a>
-      <h3>{p.juego}</h3>
-      <p>{p.descripcion}</p>
-      <p class="autores">{conector.format(p.equipo)}. {nombreCuatrimestre(p.cursada)}.</p>
+      <div>
+        <h3>{p.juego}</h3>
+        <p class="cursada">{nombreCuatrimestre(p.cursada)}</p>
+      </div>
+      <ul class="equipo" aria-label="Integrantes">{p.equipo.map((nombre) => <li>{nombre}</li>)}</ul>
       <p class="links">
         {p.codigo && <a href={p.codigo}>Código{p.licencia && ` (${p.licencia})`}</a>}
         {p.web && <a href={p.web}>Página del proyecto</a>}
@@ -24,12 +25,15 @@ const conector = new Intl.ListFormat('es-AR');
 
 <style>
   .proyectos { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 2.25rem 1.75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); }
-  li { margin: 0; }
+  /* subgrid: título, integrantes y links quedan a la misma altura en cada fila. */
+  .proyectos > li { margin: 0; display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
   .video { position: relative; display: block; }
   .video img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; background: var(--linea); }
   .video::after { content: ''; position: absolute; left: .75rem; bottom: .75rem; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #10212b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 7v10l8-5z'/%3E%3C/svg%3E") center / 1.5rem no-repeat; }
-  h3 { margin: .8rem 0 .25rem; }
-  p { margin: 0 0 .4rem; }
-  .autores { font-size: .92rem; color: var(--tinta-2); }
+  h3 { margin: .8rem 0 0; }
+  p { margin: 0; }
+  .cursada { font-size: .95rem; color: var(--tinta-2); }
+  .equipo { list-style: none; margin: .75rem 0; padding: .65rem 0 0; border-top: 1px solid var(--linea); }
+  .equipo li { margin: 0; font-size: 1rem; font-weight: 550; line-height: 1.6; }
   .links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .95rem; }
 </style>

@@ -1,5 +1,5 @@
 ---
-titulo: "Inicio de Clases - 1er Cuat. 2019"
+titulo: "Inicio de Clases - 1° Cuat. 2019"
 autor: Martin Di Paola
 ---
 

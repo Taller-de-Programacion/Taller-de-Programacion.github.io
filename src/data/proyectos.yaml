@@ -2,7 +2,6 @@
 #
 # - juego: Duck Game
 #   cursada: 2024-2                 # año y número de cuatrimestre
-#   descripcion: De qué se trata.
 #   video: https://www.youtube.com/watch?v=VmtJ_JqwkxE
 #   equipo:
 #     - Nombre Apellido
@@ -14,9 +13,69 @@
 # El orden no importa: se muestran del más nuevo al más viejo.
 # Si un texto lleva dos puntos, va entre comillas.
 
+- juego: Stardew Valley
+  cursada: 2026-2
+  video: https://youtu.be/FDqIHvO-GOA
+  equipo:
+    - Bernardo Zmijak
+    - Facundo Vila
+    - Facundo Lattandi
+    - Gerónimo Carullo
+  codigo: https://github.com/FIUBA-return-0/tp-grupal-taller-g10
+
+- juego: Stardew Valley
+  cursada: 2026-2
+  video: https://www.youtube.com/watch?v=1SJ7cw8v7RA
+  equipo:
+    - Avril Victoria Morfeo Zerbi
+    - Lourdes Verónica Lier
+    - Melina Canal
+    - Sofía Alvarado Mudir
+  codigo: https://github.com/AvrilMZ/Stardew_Valley
+  licencia: GLP-2.0
+
+- juego: Argentum Online
+  cursada: 2026-1
+  video: https://www.youtube.com/watch?v=F_oyiC2E7cQ
+  equipo:
+    - Oriana Toscano Trillo
+    - Nicolás Olivieri
+    - Bono Neer
+    - Bogdan Skorokhod
+  codigo: https://github.com/Nicolas-Olivieri/taller-tp-grupal
+  web: https://nicolas-olivieri.github.io/taller-tp-grupal/
+
+- juego: Need for Speed 2D
+  cursada: 2025-2
+  video: https://www.youtube.com/watch?v=-cDc5vS0qgA
+  equipo:
+    - Ignacio Zanoni Mutti
+    - Gerónimo Fanti
+    - Gonzalo Dominguez
+    - Manuel Politis Kufa
+
+- juego: Need for Speed 2D
+  cursada: 2025-2
+  video: https://www.youtube.com/watch?v=CNmGRz790ak
+  equipo:
+    - Gustavo Scilingo
+    - Ivan Fuschetto
+    - Luis Condoriz
+    - Nicolas Rossi
+
+- juego: Counter Strike 2D
+  cursada: 2025-1
+  video: https://www.youtube.com/watch?v=SuIemh6AR5s&feature=youtu.be
+  equipo:
+    - Camila Mantilla
+    - Jonathan Dominguez
+    - Marcos Navarro
+    - Mateo Serrano
+  codigo: https://github.com/dominguez-j/Taller-Veiga/tree/main/CS2D
+  licencia: GPL-2.0
+
 - juego: Duck Game
   cursada: 2024-2
-  descripcion: Remake de Duck Game, de Adult Swim Games.
   video: https://www.youtube.com/watch?v=VmtJ_JqwkxE
   equipo:
     - Federico Letier
@@ -28,7 +87,6 @@
 
 - juego: Jazz Jackrabbit 2
   cursada: 2024-1
-  descripcion: Remake del Jazz Jackrabbit 2, de Epic Games.
   video: https://www.youtube.com/watch?v=DaEdsMeefTc
   equipo:
     - Ian von der Heyde
@@ -39,7 +97,6 @@
 
 - juego: Jazz Jackrabbit 2
   cursada: 2024-1
-  descripcion: Remake del Jazz Jackrabbit 2, de Epic Games.
   video: https://www.youtube.com/watch?v=eLKjT5RcCHQ
   equipo:
     - Victoria Avalos
@@ -49,7 +106,6 @@
 
 - juego: Worms
   cursada: 2023-2
-  descripcion: "Un clásico: ¡el Worms!"
   video: https://www.youtube.com/watch?v=cXs05yU9hYE
   equipo:
     - Alan Valdevenito
@@ -60,7 +116,6 @@
 
 - juego: Wolfenstein 3D
   cursada: 2020-2
-  descripcion: Remake del mítico Wolfenstein 3D, de ID Software.
   video: https://www.youtube.com/watch?v=qZ-HH_SZ9NI
   equipo:
     - Andres Carretero
@@ -73,7 +128,6 @@
 
 - juego: Argentum Online
   cursada: 2020-1
-  descripcion: Remake de un clásico argentino, el Argentum Online de Morgolock.
   video: https://www.youtube.com/watch?v=okrdMPxOTbg
   equipo:
     - Mauro Parafati
@@ -85,7 +139,6 @@
 
 - juego: Portal 2D
   cursada: 2019-1
-  descripcion: Una implementación alternativa en 2D del juego Portal, de Valve.
   video: https://www.youtube.com/watch?v=zYuNiUTCyk0
   equipo:
     - Joaquin Blanco
@@ -96,11 +149,9 @@
 
 - juego: Tower Defense
   cursada: 2017-2
-  descripcion: Un tower defense isométrico con los sprites del Diablo 2, de Blizzard.
   video: https://www.youtube.com/watch?v=RLAoDbgdZdY
   equipo:
     - Martín Queija
     - Damián Cassinotti
     - Juan Pablo Rombolá
   codigo: https://github.com/JuampiRombola/TowerDefense
-  licencia: sin licencia

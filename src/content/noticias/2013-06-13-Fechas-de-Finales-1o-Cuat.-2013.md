@@ -1,9 +1,9 @@
 ---
-titulo: "Fechas de Finales 1º Cuat. 2013"
+titulo: "Fechas de Finales 1° Cuat. 2013"
 autor: Pablo Roca
 ---
 
-Se comunica a los alumnos que las fechas correspondientes a los finales del 1º cuatrimestre de 2013 serán los siguientes días Martes:
+Se comunica a los alumnos que las fechas correspondientes a los finales del 1° cuatrimestre de 2013 serán los siguientes días Martes:
 
 * 02/07/2013
 

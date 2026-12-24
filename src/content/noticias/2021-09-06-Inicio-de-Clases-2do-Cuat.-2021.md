@@ -1,5 +1,5 @@
 ---
-titulo: "Inicio de Clases - 2do Cuat. 2021"
+titulo: "Inicio de Clases - 2° Cuat. 2021"
 autor: Martin Di Paola
 ---
 

@@ -3,7 +3,7 @@ titulo: "Fechas de Finales del 1° Cuat. 2016"
 autor: Pablo Roca
 ---
 
-Se comunica a los alumnos que las fechas correspondientes a los finales del 1º cuatrimestre de 2016 serán los siguientes días:
+Se comunica a los alumnos que las fechas correspondientes a los finales del 1° cuatrimestre de 2016 serán los siguientes días:
 
 * Jueves 30/06/2016
 

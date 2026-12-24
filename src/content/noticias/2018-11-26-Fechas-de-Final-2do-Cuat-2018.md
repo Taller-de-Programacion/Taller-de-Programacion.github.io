@@ -1,5 +1,5 @@
 ---
-titulo: "Fechas de Final 2do Cuat 2018"
+titulo: "Fechas de Final 2° Cuat 2018"
 autor: Martin Di Paola
 ---
 

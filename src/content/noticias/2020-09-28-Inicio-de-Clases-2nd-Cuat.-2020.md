@@ -1,5 +1,5 @@
 ---
-titulo: "Inicio de Clases - 2nd Cuat. 2020"
+titulo: "Inicio de Clases - 2° Cuat. 2020"
 autor: Martin Di Paola
 ---
 
