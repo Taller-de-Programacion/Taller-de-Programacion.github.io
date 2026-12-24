@@ -4,6 +4,7 @@ import { existsSync, statSync } from 'node:fs';
 import { parse } from 'yaml';
 import { z } from 'astro/zod';
 import cursadaYaml from '../data/cursada.yaml?raw';
+import encuestasYaml from '../data/encuestas.yaml?raw';
 import enunciadosYaml from '../data/enunciados.yaml?raw';
 import docentesYaml from '../data/docentes.yaml?raw';
 import notasExternasYaml from '../data/notas_externas.yaml?raw';
@@ -86,8 +87,12 @@ export const descripcionSitio = `${sitio.titulo}, ${sitio.catedra}. ${sitio.facu
 export const docentes = leer('docentes.yaml', docentesYaml, z.array(z.strictObject({
   rol: z.string(),
   personas: z.array(z.union([
-    z.string().transform((nombre) => ({ nombre, contacto: undefined })),
-    z.strictObject({ nombre: z.string(), contacto: z.string().optional() }),
+    z.string().transform((nombre) => ({ nombre, contacto: undefined, github: undefined })),
+    z.strictObject({
+      nombre: z.string(),
+      contacto: z.string().optional(),
+      github: z.string().regex(/^[A-Za-z\d](-?[A-Za-z\d])*$/, 'github lleva solo el usuario, sin @ ni la dirección').optional(),
+    }),
   ])),
 })));
 
@@ -113,6 +118,11 @@ export const proyectos = leer('proyectos.yaml', proyectosYaml, z.array(z.strictO
   codigo: url.optional(),
   licencia: z.string().optional(),
   web: url.optional(),
+}))).sort(masNuevoPrimero);
+
+export const encuestas = leer('encuestas.yaml', encuestasYaml, z.array(z.strictObject({
+  cursada: cuatrimestre,
+  resultados: url,
 }))).sort(masNuevoPrimero);
 
 export const enunciados = leer('enunciados.yaml', enunciadosYaml, z.array(z.strictObject({

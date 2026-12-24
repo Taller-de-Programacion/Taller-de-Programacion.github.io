@@ -8,6 +8,7 @@ export default defineConfig({
   trailingSlash: 'never',
   redirects: {
     '/bienvenido': '/',
+    '/regimen-de-cursada': '/institucional#régimen-de-cursada',
     '/news/2013/04/07/Servidor-de-entregas/html': '/news/2013/04/07/Servidor-de-entregas.html',
   },
   integrations: [mdx()],
