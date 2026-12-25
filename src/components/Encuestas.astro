@@ -1,7 +1,30 @@
 ---
-// Links a los resultados de las encuestas. Salen de src/data/encuestas.yaml.
+// Resultados de las encuestas, una ficha por año. Salen de src/data/encuestas.yaml.
 import { encuestas, nombreCuatrimestre } from '../lib/datos';
+const anios = [...new Set(encuestas.map((e) => e.cursada.slice(0, 4)))];
 ---
-<ul>
-  {encuestas.map((e) => <li><a href={e.resultados}>Resultados del {nombreCuatrimestre(e.cursada)}</a></li>)}
+<ul class="encuestas">
+  {anios.map((anio) => (
+    <li>
+      <strong>{anio}</strong>
+      {/* Primero el 1° y después el 2°: si falta uno, su lugar queda vacío. */}
+      {[`${anio}-1`, `${anio}-2`].map((cursada) => {
+        const e = encuestas.find((x) => x.cursada === cursada);
+        return e
+          ? <a href={e.resultados} aria-label={nombreCuatrimestre(cursada)}>{nombreCuatrimestre(cursada).replace(` ${anio}`, '')}</a>
+          : <span aria-hidden="true">&nbsp;</span>;
+      })}
+    </li>
+  ))}
 </ul>
+
+<style>
+  /* Con este ancho máximo entran hasta cuatro años por fila. */
+  .encuestas { max-width: 44rem; list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.75rem), 1fr)); }
+  .encuestas li { margin: 0; border: 1px solid var(--linea); border-radius: 4px; overflow: hidden; }
+  strong { display: block; padding: .4rem .7rem; background: var(--codigo); font-size: 1.1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .encuestas a, .encuestas span { display: flex; justify-content: space-between; gap: .25rem; padding: .45rem .7rem; border-top: 1px solid var(--linea); font-size: .9rem; white-space: nowrap; text-decoration: none; }
+  .encuestas a::after { content: '→' / ''; }
+  .encuestas a:hover { text-decoration: underline; }
+  .encuestas a:focus-visible { outline-offset: -3px; }
+</style>
